@@ -42,13 +42,6 @@ export const overview: OverviewContent = {
         label: '오픈 후 직접 개선',
         note: 'Bibles for Korea, 2022.10~2025.01',
       },
-      {
-        kind: 'number',
-        value: '4',
-        unit: '건',
-        label: '외주 프로젝트',
-        note: '홈페이지, ERP, 전시 사이트, 팀 배정 서비스',
-      },
     ],
   },
 
