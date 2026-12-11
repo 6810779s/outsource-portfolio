@@ -15,7 +15,7 @@ export { caseCanonical, site } from './content/site'
 export function render(url: string): string {
   return renderToString(
     <StrictMode>
-      <StaticRouter location={url} basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <StaticRouter location={url} basename={import.meta.env.BASE_URL}>
         <App />
       </StaticRouter>
     </StrictMode>,

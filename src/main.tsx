@@ -6,7 +6,7 @@ import './styles/base.css'
 import './styles/typography.css'
 import App from './App'
 
-// basename strips the trailing slash of BASE_URL ('/outsource-portfolio/' -> '/outsource-portfolio')
+// basename keeps the trailing slash of BASE_URL so links to '/#id' render as '/outsource-portfolio/#id'
 // Web fonts load as a separate CSS chunk (364 unicode-range faces) only after the page has loaded
 // and painted (load event + 1s), so they never compete with the first paint or the
 // hero image. The prerendered text paints at once in the fallback stack, then swaps (font-display: swap).
@@ -14,7 +14,7 @@ const loadFonts = () => setTimeout(() => void import('./styles/fonts.css'), 1000
 if (document.readyState === 'complete') loadFonts()
 else window.addEventListener('load', loadFonts, { once: true })
 
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
+const basename = import.meta.env.BASE_URL
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
