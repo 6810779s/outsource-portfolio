@@ -1,0 +1,107 @@
+.header {
+  padding-top: var(--space-32);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  min-height: 48px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-heading-20-size);
+  line-height: var(--text-heading-20-lh);
+  letter-spacing: var(--text-heading-20-ls);
+  white-space: nowrap;
+}
+
+.brandSub {
+  color: var(--color-text-muted);
+  font-size: var(--text-body-16-size);
+  line-height: var(--text-body-16-lh);
+  letter-spacing: var(--text-body-16-ls);
+  white-space: nowrap;
+}
+
+.nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-40);
+}
+
+.navLink {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: var(--text-body-16-size);
+  line-height: var(--text-body-16-lh);
+  letter-spacing: var(--text-body-16-ls);
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.navLink:hover {
+  color: var(--color-accent);
+}
+
+/* CTA: Figma CTAButton Primary, no arrow (140 x 48 desktop, 78 x 48 mobile) */
+.cta {
+  flex-shrink: 0;
+}
+
+.ctaMobile {
+  display: none;
+}
+
+/* Anchors need ~900px to fit next to the brand and CTA. Below that the mobile header is used. */
+@media (max-width: 1023px) {
+  .navList {
+    gap: var(--space-24);
+  }
+}
+
+@media (max-width: 899px) {
+  .nav {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding-top: var(--space-16);
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .brandSub {
+    font-size: var(--text-caption-12-size);
+    line-height: var(--text-caption-12-lh);
+    letter-spacing: 0;
+  }
+
+  .ctaDesktop {
+    display: none;
+  }
+
+  .ctaMobile {
+    display: inline;
+  }
+}

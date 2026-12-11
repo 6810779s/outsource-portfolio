@@ -1,0 +1,18 @@
+.footer {
+  margin-top: var(--space-48);
+  padding-bottom: var(--space-48);
+}
+
+.line {
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-12-size);
+  line-height: var(--text-caption-12-lh);
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: var(--space-40);
+  }
+}

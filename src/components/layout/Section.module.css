@@ -1,0 +1,7 @@
+.section {
+  position: relative;
+}
+
+.gap {
+  padding-top: var(--section-gap);
+}
