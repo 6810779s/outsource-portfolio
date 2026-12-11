@@ -152,18 +152,6 @@ export function OverviewPage() {
             </li>
           ))}
         </ul>
-        <div className={styles.other}>
-          <h3 className={cx('t-label-12', 'c-accent', styles.otherTitle)}>{work.otherExperience.title}</h3>
-          <ul className={styles.otherList}>
-            {work.otherExperience.items.map((item) => (
-              <li key={item.title} className={styles.otherItem}>
-                <Tag className={styles.otherTag}>{item.label}</Tag>
-                <p className={cx('t-body-16-strong', styles.otherName)}>{item.title}</p>
-                <p className={cx('t-body-16', 'c-muted')}>{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
         <CtaBar
           className={styles.workCta}
           text={work.cta.text}

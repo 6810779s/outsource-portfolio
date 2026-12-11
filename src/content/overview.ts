@@ -132,26 +132,6 @@ export const overview: OverviewContent = {
         mobileOrder: 6,
       },
     ],
-    otherExperience: {
-      title: '그 밖의 경험',
-      items: [
-        {
-          label: '회사',
-          title: '공공기관 민원관리(VOC) 시스템',
-          body: 'SI 기업의 10명 이상 개발팀에서 풀스택 개발자로 참여했습니다.',
-        },
-        {
-          label: '회사',
-          title: "온라인 검사 '이어하기' 개선",
-          body: '검사 중 새로고침, 재접속해도 이어서 진행하는 기능을 동료와 함께 구현했고, 이후 개선 작업에 참여했습니다.',
-        },
-        {
-          label: '비공개',
-          title: '거래소 웹, 대기업 관제 시스템',
-          body: '고객사 요청으로 화면과 이름을 공개하지 않는 프로젝트 2건입니다.',
-        },
-      ],
-    },
     cta: {
       text: '비슷한 사이트가 필요하신가요? 사례를 보고 편하게 물어보세요',
       button: { label: '프로젝트 상담하기', target: { type: 'section', id: 'contact' }, variant: 'primary', arrow: true },

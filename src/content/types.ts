@@ -184,18 +184,9 @@ export interface WorkCard {
   mobileOrder: number;
 }
 
-export interface OtherExperienceItem {
-  /** Small tag, e.g. 회사, 비공개. */
-  label: string;
-  title: string;
-  body: string;
-}
-
 export interface WorkContent {
   header: SectionHeaderContent;
   cards: WorkCard[];
-  /** Compact list under the bento: other career work and private projects (replaces the Trust section, 2026-12-11). */
-  otherExperience: { title: string; items: OtherExperienceItem[] };
   cta: { text: string; button: CtaButton };
 }
 
