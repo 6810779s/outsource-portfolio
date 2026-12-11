@@ -524,13 +524,9 @@ const case04: CaseStudy = {
       kind: 'links',
       label: '라이브 링크',
       items: [
+        // Live site (odex.kr) not linked on purpose: it was changed after handover (user decision 2026-12-11).
         {
-          text: 'odex.kr',
-          target: { type: 'external', url: 'https://odex.kr/' },
-          tone: 'accent',
-        },
-        {
-          text: '납품 후 고객사와 다른 개발자가 이어서 수정해, 현재 사이트는 이 사례의 화면과 일부 다릅니다. 아래 화면은 납품 당시 코드를 로컬 실행 + 더미 데이터로 캡처했습니다.',
+          text: '납품 후 고객사와 다른 개발자가 이어서 수정해, 현재 운영 중인 사이트는 이 사례의 화면과 일부 다릅니다. 아래 화면은 납품 당시 코드를 로컬 실행 + 더미 데이터로 캡처했습니다.',
           target: null,
           tone: 'text',
         },
