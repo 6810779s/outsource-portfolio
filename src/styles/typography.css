@@ -1,0 +1,134 @@
+/*
+ * Text style utility classes, one per Figma text style.
+ * Fixed sizes use the token names; `t-display-hero`, `t-display-section`, `t-body-lead`
+ * are the responsive ones (see base.css aliases).
+ */
+
+.t-display-56 {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-display-56-size);
+  line-height: var(--text-display-56-lh);
+  letter-spacing: var(--text-display-56-ls);
+}
+
+.t-display-hero {
+  font-weight: var(--fw-bold);
+  font-size: var(--display-hero-size);
+  line-height: var(--display-hero-lh);
+  letter-spacing: var(--display-hero-ls);
+}
+
+.t-display-44 {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-display-44-size);
+  line-height: var(--text-display-44-lh);
+  letter-spacing: var(--text-display-44-ls);
+}
+
+.t-display-section {
+  font-weight: var(--fw-bold);
+  font-size: var(--display-section-size);
+  line-height: var(--display-section-lh);
+  letter-spacing: var(--display-section-ls);
+}
+
+.t-display-32 {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-display-32-size);
+  line-height: var(--text-display-32-lh);
+  letter-spacing: var(--text-display-32-ls);
+}
+
+.t-heading-24 {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-heading-24-size);
+  line-height: var(--text-heading-24-lh);
+  letter-spacing: var(--text-heading-24-ls);
+}
+
+.t-heading-20 {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-heading-20-size);
+  line-height: var(--text-heading-20-lh);
+  letter-spacing: var(--text-heading-20-ls);
+}
+
+.t-body-18 {
+  font-weight: var(--fw-regular);
+  font-size: var(--text-body-18-size);
+  line-height: var(--text-body-18-lh);
+  letter-spacing: var(--text-body-18-ls);
+}
+
+.t-body-lead {
+  font-weight: var(--fw-regular);
+  font-size: var(--body-lead-size);
+  line-height: var(--body-lead-lh);
+  letter-spacing: var(--body-lead-ls);
+}
+
+.t-body-16 {
+  font-weight: var(--fw-regular);
+  font-size: var(--text-body-16-size);
+  line-height: var(--text-body-16-lh);
+  letter-spacing: var(--text-body-16-ls);
+}
+
+.t-body-16-strong {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-body-16-size);
+  line-height: var(--text-body-16-lh);
+  letter-spacing: var(--text-body-16-ls);
+}
+
+.t-body-14 {
+  font-weight: var(--fw-regular);
+  font-size: var(--text-body-14-size);
+  line-height: var(--text-body-14-lh);
+  letter-spacing: var(--text-body-14-ls);
+}
+
+.t-caption-13 {
+  font-weight: var(--fw-medium);
+  font-size: var(--text-caption-13-size);
+  line-height: var(--text-caption-13-lh);
+  letter-spacing: var(--text-caption-13-ls);
+}
+
+.t-caption-12 {
+  font-weight: var(--fw-regular);
+  font-size: var(--text-caption-12-size);
+  line-height: var(--text-caption-12-lh);
+  letter-spacing: var(--text-caption-12-ls);
+}
+
+.t-label-12 {
+  font-weight: var(--fw-bold);
+  font-size: var(--text-label-12-size);
+  line-height: var(--text-label-12-lh);
+  letter-spacing: var(--text-label-12-ls);
+  text-transform: uppercase;
+}
+
+.t-metric-48 {
+  font-family: var(--font-number);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-metric-48-size);
+  line-height: var(--text-metric-48-lh);
+  letter-spacing: var(--text-metric-48-ls);
+}
+
+.t-number-28 {
+  font-family: var(--font-number);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-number-28-size);
+  line-height: 1.2;
+}
+
+.c-muted {
+  color: var(--color-text-muted);
+}
+
+.c-accent {
+  color: var(--color-accent);
+}
