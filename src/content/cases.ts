@@ -93,7 +93,7 @@ const case01: CaseStudy = {
     '운영진이 개발자 없이 직접 글과 자료를 올리는 비영리 단체 홈페이지를 혼자 만들고, 오픈 후 2025년까지 개선을 이어갔습니다.',
   summaryMaxWidth: 860,
   // Figma 14:71 (4th tag) is a hidden [확인 필요] tag. Not rendered.
-  tags: ['홈페이지', '블로그 + 관리자 CMS', '1인 개발'],
+  tags: ['홈페이지', '블로그 + 관리자 CMS', '1인 풀스택'],
   cover: {
     desktop: { image: images.case01CoverDesktop, url: 'www.biblesforkorea.org', frameWidth: 1080 },
     mobile: { image: images.case01CoverMobile },
@@ -108,9 +108,8 @@ const case01: CaseStudy = {
     {
       kind: 'text',
       label: '팀 구성',
-      lines: ['1인 개발 — 전체 162커밋 중 161커밋 본인 (나머지 1커밋은 고객 측 신청 폼 주소 변경)'],
-      // TODO: Figma 14:101 shows "프론트엔드 1인 담당 (서버, 호스팅은 별도)" as a [확인 필요] tag.
-      // Confirm who ran the server (API) and hosting. Not shown until confirmed.
+      lines: ['1인 풀스택 — 전체 162커밋 중 161커밋 본인 (나머지 1커밋은 고객 측 신청 폼 주소 변경)'],
+      // User confirmed 2026-12-11: full-stack. Figma 14:101 "프론트엔드 1인 담당" tag stays hidden.
     },
     {
       kind: 'list',
@@ -357,7 +356,7 @@ const case03: CaseStudy = {
   summary:
     '라오스 커피 농가의 농부, 면장, 나무 거래, 수매 기록을 한국 본사와 현지 직원이 함께 관리하는 업무용 웹입니다.',
   summaryMaxWidth: 860,
-  tags: ['업무용 관리 시스템(ERP)', '한국어, 라오스어', '프론트엔드 2인 협업'],
+  tags: ['업무용 관리 시스템(ERP)', '한국어, 라오스어', '풀스택, 2인 협업'],
   cover: {
     // BrowserFrame only, full 1200 width.
     desktop: { image: images.case03CoverDesktop, url: 'coffee-erp | 로컬 실행 / 더미 데이터', frameWidth: 1200 },
@@ -372,7 +371,7 @@ const case03: CaseStudy = {
     {
       kind: 'text',
       label: '팀 구성',
-      lines: ['프론트엔드 2명 (본인 + 동료 1명). 서버, API는 백엔드 개발자 담당(본인은 프론트엔드)'],
+      lines: ['개발 2명 (본인 + 동료 1명). 본인은 풀스택으로 참여'],
     },
     {
       kind: 'list',
@@ -467,7 +466,7 @@ const case03: CaseStudy = {
     button: caseCtaButton,
   },
   footnote:
-    '근거: 고객사 프론트엔드 저장소 커밋 기록(본인 2025.03–2025.07, 동료 커밋과 구분) | 서버 저장소는 백엔드 개발자 커밋(본인 0) | 화면은 로컬 실행 + 더미 데이터 캡처(실제 농부 정보, 서버 주소 없음)',
+    '근거: 고객사 저장소 커밋 기록(본인 2025.03–2025.07, 동료 커밋과 구분) | 화면은 로컬 실행 + 더미 데이터 캡처(실제 농부 정보, 서버 주소 없음)',
   seo: {
     title: seoTitle('커피 농가 관리 ERP'),
     description:
@@ -482,7 +481,7 @@ const case04: CaseStudy = {
   eyebrow: 'CASE 04 | 전시, 행사 플랫폼 운영사',
   title: '온라인 국방 전시회',
   summary:
-    '국방 전시 자료와 부품, 기업 정보를 조건별로 찾아보는 한/영 전시 사이트의 화면을 약 4주 동안 전담했습니다.',
+    '국방 전시 자료와 부품, 기업 정보를 조건별로 찾아보는 한/영 전시 사이트를 약 4주 동안 풀스택으로 전담했습니다.',
   summaryMaxWidth: 880,
   tags: ['한/영 다국어', '반응형', '검색, 필터'],
   cover: {
@@ -500,13 +499,13 @@ const case04: CaseStudy = {
       kind: 'text',
       label: '팀 구성',
       lines: [
-        '프론트엔드 1인(본인). 서버, 콘텐츠, 이미지는 고객사 측, 오픈 후 추가 페이지, 분석 도구 삽입은 다른 개발자',
+        '풀스택 1인(본인). 콘텐츠, 이미지는 고객사 측, 오픈 후 추가 페이지, 분석 도구 삽입은 다른 개발자',
       ],
     },
     {
       kind: 'list',
       label: '내 역할과 담당 범위',
-      lead: '프론트엔드 화면 전담',
+      lead: '풀스택 전담',
       groups: [
         {
           items: [
@@ -543,7 +542,7 @@ const case04: CaseStudy = {
   },
   result: {
     titleLines: ['약 4주 만에', '검색, 상세, 다국어, 반응형 인계'],
-    body: '약 4주 만에 검색, 상세, 다국어, 반응형까지 갖춘 프론트엔드를 넘겼고, 고객사는 이 위에 페이지를 추가하며 운영을 이어갔습니다.',
+    body: '약 4주 만에 검색, 상세, 다국어, 반응형까지 갖춘 사이트를 넘겼고, 고객사는 이 위에 페이지를 추가하며 운영을 이어갔습니다.',
     // TODO: Figma 25:384 [확인 필요] "여러 방산업체 추가 계약으로 이어졌다고 전해 들음". Hearsay; needs client confirmation. Not shown.
   },
   keyScreens: {
@@ -610,7 +609,7 @@ const case04: CaseStudy = {
   seo: {
     title: seoTitle('온라인 국방 전시회'),
     description:
-      '국방 전시 자료와 부품, 기업 정보를 조건별로 찾아보는 한/영 전시 사이트의 화면을 약 4주 동안 전담했습니다.',
+      '국방 전시 자료와 부품, 기업 정보를 조건별로 찾아보는 한/영 전시 사이트를 약 4주 동안 풀스택으로 전담했습니다.',
   },
 };
 
@@ -621,7 +620,7 @@ const case05: CaseStudy = {
   eyebrow: 'CASE 05 | 돌봄 서비스 (사내 제품)',
   title: '돌봄 기관 관리자 콘솔 + AI 돌봄 리포트',
   summary:
-    '요양 기관 관리자가 보호사 근태, 어르신 등록, 공지, 교육자료, AI 돌봄 리포트를 한곳에서 관리하는 웹 콘솔을 만들고, 리포트 서버 기능 일부를 함께 개발했습니다.',
+    '요양 기관 관리자가 보호사 근태, 어르신 등록, 공지, 교육자료, AI 돌봄 리포트를 한곳에서 관리하는 웹 콘솔과 AI 리포트 서버를 풀스택으로 개발했습니다.',
   summaryMaxWidth: 880,
   tags: ['관리자 콘솔', 'AI 리포트', '권한별 메뉴'],
   cover: {
@@ -643,7 +642,7 @@ const case05: CaseStudy = {
       kind: 'text',
       label: '팀 구성',
       lines: [
-        '웹 화면 1인(본인, 웹 커밋 전부). 서버는 본인 + 동료 2~3명',
+        '풀스택(본인). 웹 화면은 1인(웹 커밋 전부), 서버는 본인 + 동료 2~3명',
         '동료 담당: 서버 기본 구조, 로그인 인증, 문자, 푸시 발송 기반, AI 리포트 시스템 기본 구조, 초대장 딥링크, Docker 구성',
       ],
     },
@@ -662,7 +661,7 @@ const case05: CaseStudy = {
           ],
         },
         {
-          heading: '서버 (일부)',
+          heading: '서버',
           items: [
             '보호사 근태 API, 리포트 통계 API, AI 리포트 목록, PDF 다운로드',
             '음성 기록 → 텍스트 변환(STT) 로직, AI 분석 프롬프트 개선, 기록 수정 시 리포트 다시 만들기',
@@ -768,7 +767,7 @@ const case05: CaseStudy = {
   seo: {
     title: seoTitle('돌봄 기관 관리자 콘솔 + AI 돌봄 리포트'),
     description:
-      '요양 기관 관리자가 보호사 근태, 어르신 등록, 공지, 교육자료, AI 돌봄 리포트를 한곳에서 관리하는 웹 콘솔을 만들고, 리포트 서버 기능 일부를 함께 개발했습니다.',
+      '요양 기관 관리자가 보호사 근태, 어르신 등록, 공지, 교육자료, AI 돌봄 리포트를 한곳에서 관리하는 웹 콘솔과 AI 리포트 서버를 풀스택으로 개발했습니다.',
   },
 };
 
