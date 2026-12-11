@@ -29,6 +29,13 @@ export const overview: OverviewContent = {
     },
     metrics: [
       {
+        // User confirmed 2026-12-11: graduated from Peking University.
+        kind: 'text',
+        value: '베이징대',
+        label: '졸업',
+        note: '베이징대학교(北京大学)',
+      },
+      {
         kind: 'number',
         value: '3',
         unit: '년+',

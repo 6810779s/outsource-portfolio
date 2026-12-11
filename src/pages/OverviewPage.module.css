@@ -86,6 +86,12 @@
   border-left: 1px solid var(--color-border);
 }
 
+/* Text metric (베이징대) sized to sit on the same line height as the 48px numbers */
+.metric [class*='textValue'] {
+  font-size: 40px;
+  line-height: 53.6px;
+}
+
 /* ---------- Shared ---------- */
 .body {
   margin-top: var(--section-head-gap);
@@ -475,9 +481,14 @@
 
   .metric {
     gap: 2px;
-    padding: 16px 8px;
+    padding: 16px 4px;
     text-align: center;
     align-items: center;
+  }
+
+  .metric [class*='textValue'] {
+    font-size: 24px;
+    line-height: 1.25;
   }
 
   .metric :global(.t-metric-48) {
@@ -492,6 +503,7 @@
   .metric > p:nth-of-type(2) {
     font-size: 12px;
     line-height: 1.4;
+    letter-spacing: -0.02em;
   }
 
   .metric > p:first-child {
