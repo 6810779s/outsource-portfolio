@@ -109,6 +109,24 @@
   white-space: normal;
 }
 
+.priceInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+}
+
+.heroPromo {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.heroPromo:hover {
+  text-decoration-thickness: 2px;
+}
+
 .services {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -4,6 +4,7 @@
  * #work, #process, #services, #stack, #trust, #contact.
  */
 import type { CSSProperties } from 'react'
+import { Link } from 'react-router'
 import { Section } from '../components/layout/Section'
 import { BentoCard } from '../components/ui/BentoCard'
 import { BrowserFrame } from '../components/ui/BrowserFrame'
@@ -59,6 +60,7 @@ function linkAttrs(target: Target) {
 export function OverviewPage() {
   useDocumentTitle()
   const { hero, work, process, services, stack, trust, contact } = overview
+  const promoOn = services.promo.remaining > 0
 
   return (
     <>
@@ -85,6 +87,11 @@ export function OverviewPage() {
                 </Button>
               ))}
             </div>
+            {promoOn && (
+              <Link to={targetProps({ type: 'section', id: 'services' }).to ?? '/#services'} className={cx('t-caption-13', styles.heroPromo)}>
+                오픈 특가 진행 중, 남은 자리 {services.promo.remaining}건 <span aria-hidden="true">→</span> 가격 보기
+              </Link>
+            )}
           </div>
           <BrowserFrame
             className={styles.heroBrowser}
@@ -167,9 +174,14 @@ export function OverviewPage() {
       <Section id="services">
         <div className={styles.servicesHead}>
           <SectionHeading titleId="services-title" {...services.header} />
-          <Tag variant="accent" as="p" className={styles.promo}>
-            {services.promo}
-          </Tag>
+          <div className={styles.priceInfo}>
+            {promoOn && (
+              <Tag variant="accent" as="p" className={styles.promo}>
+                오픈 특가 | 선착순 {services.promo.total}건 한정, 남은 자리 {services.promo.remaining}건
+              </Tag>
+            )}
+            <p className={cx('t-caption-13', 'c-muted')}>{services.vatNote}</p>
+          </div>
         </div>
         <ul className={cx(styles.body, styles.services)}>
           {services.items.map((s) => (
@@ -179,7 +191,7 @@ export function OverviewPage() {
               title={s.title}
               description={s.description}
               regularPrice={s.regularPrice}
-              salePrice={s.salePrice}
+              salePrice={promoOn ? s.salePrice : undefined}
               duration={s.duration}
               related={s.related}
             />

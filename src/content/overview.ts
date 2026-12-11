@@ -187,7 +187,10 @@ export const overview: OverviewContent = {
       title: '이런 작업을 맡습니다',
       description: '작은 랜딩 페이지부터 직원이 매일 쓰는 업무 화면까지 만듭니다.',
     },
-    promo: '오픈 특가 | 선착순 5건까지 정상가에서 할인',
+    // Open sale: first 5 projects (user decision 2026-12-11). Lower `remaining` by 1 for each
+    // signed project; at 0 the site shows regular prices only.
+    promo: { total: 5, remaining: 5 },
+    vatNote: '모든 가격은 부가세(VAT) 별도입니다.',
     items: [
       {
         number: '01',

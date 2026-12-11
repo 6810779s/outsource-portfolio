@@ -8,8 +8,8 @@ export interface ServiceCardProps {
   description: string
   /** Regular price shown struck through, e.g. `30만 원`. */
   regularPrice: string
-  /** Launch-sale price (Body/16-Strong accent), e.g. `20만 원부터`. */
-  salePrice: string
+  /** Launch-sale price (Body/16-Strong accent), e.g. `20만 원부터`. Omit when the sale is over. */
+  salePrice?: string
   /** Duration text verbatim incl. leading `| `, e.g. `| 약 3일`. */
   duration: string
   /** Related cases line verbatim, e.g. `관련 사례: 비영리 단체`. */
@@ -36,10 +36,16 @@ export function ServiceCard({
       <h3 className="t-heading-20">{title}</h3>
       <p className={cx('t-body-16', 'c-muted', styles.desc)}>{description}</p>
       <p className={styles.price}>
-        <span className="sr-only">정상가 </span>
-        <s className={cx('t-caption-13', 'c-muted')}>{regularPrice}</s>
-        <span className="sr-only">, 할인가 </span>
-        <strong className={cx('t-body-16-strong', 'c-accent')}>{salePrice}</strong>
+        {salePrice ? (
+          <>
+            <span className="sr-only">정상가 </span>
+            <s className={cx('t-caption-13', 'c-muted')}>{regularPrice}</s>
+            <span className="sr-only">, 할인가 </span>
+            <strong className={cx('t-body-16-strong', 'c-accent')}>{salePrice}</strong>
+          </>
+        ) : (
+          <strong className={cx('t-body-16-strong', 'c-accent')}>{regularPrice}부터</strong>
+        )}
         <span className={cx('t-caption-13', 'c-muted')}>{duration}</span>
       </p>
       <p className={cx('t-caption-13', 'c-muted', styles.related)}>{related}</p>

@@ -48,3 +48,9 @@ These are visible Figma text (source 1), so they are on the site. Older notes ma
 - Header brand `EUN STUDIO` replaces Figma `장은희`.
 - Contact email is `eunstudio.help@gmail.com` (set by the user on 2026-12-11).
 - No `2026년 12월 기준` next to prices (not in Figma Overview).
+
+## F. Open sale (오픈 특가) upkeep
+
+- `src/content/overview.ts` → `services.promo.remaining`: lower it by 1 each time a sale-price project is signed (start 5, first come first served). The hero link and the Services tag show `남은 자리 N건`.
+- At `remaining: 0` the promo tag and hero link disappear and every card shows the regular price only (`30만 원부터`). No other edit is needed.
+- All prices are VAT exclusive (`services.vatNote`, shown next to the prices).

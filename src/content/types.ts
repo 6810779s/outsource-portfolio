@@ -224,7 +224,14 @@ export interface ServiceItem {
 
 export interface ServicesContent {
   header: SectionHeaderContent;
-  promo: string;
+  /**
+   * Open sale, first come first served. While `remaining > 0` the cards show the
+   * struck-through regular price and the sale price; at 0 they show the regular price only
+   * and the promo tag and hero link disappear.
+   */
+  promo: { total: number; remaining: number };
+  /** Shown next to the prices. */
+  vatNote: string;
   items: ServiceItem[];
   /** Design scope notice under the service cards (user request 2026-12-11, not in Figma). */
   design: { title: string; body: string };
