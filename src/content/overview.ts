@@ -179,11 +179,11 @@ export const overview: OverviewContent = {
       title: '이런 작업을 맡습니다',
       description: '작은 랜딩 페이지부터 직원이 매일 쓰는 업무 화면까지 만듭니다.',
     },
-    // Open sale: first 5 projects, ends 2027-03-31 (user decisions 2026-12-11). Lower `remaining` by 1
-    // for each signed project (site and Kmong share the 5 slots); set it to 0 after 2027-03-31.
+    // Open sale: first 10 projects with a review, ends 2027-03-31 (user decisions 2026-12-11). Lower `remaining` by 1
+    // for each signed project (site and Kmong share the 10 slots); set it to 0 after 2027-03-31.
     // At 0 the site shows regular prices only.
-    promo: { total: 5, remaining: 5 },
-    promoNote: '오픈 특가는 2027년 3월 31일까지이며, 선착순 5건이 차면 더 일찍 끝납니다.',
+    promo: { total: 10, remaining: 10 },
+    promoNote: '오픈 특가는 작업 후 솔직한 후기를 남겨 주시는 조건이며, 2027년 3월 31일까지 선착순 10건이 차면 더 일찍 끝납니다.',
     items: [
       {
         number: '01',
@@ -198,21 +198,21 @@ export const overview: OverviewContent = {
         number: '02',
         title: '반응형 홈페이지',
         description: '5페이지 내외의 회사, 단체 홈페이지와 검색 노출 기본 설정',
-        regularPrice: '80만 원',
+        regularPrice: '50만 원',
         salePrice: '35만 원부터',
         duration: '| 약 1주',
         related: '관련 사례: 기업 홈페이지',
-        regularPriceText: '80만 원부터 | 약 1주',
+        regularPriceText: '50만 원부터 | 약 1주',
       },
       {
         number: '03',
         title: '관리자 페이지',
         description: '글, 사진, 공지를 개발자 없이 직접 올리고 고치는 화면',
-        regularPrice: '100만 원',
+        regularPrice: '50만 원',
         salePrice: '35만 원부터',
         duration: '| 약 1주',
         related: '관련 사례: 기업 홈페이지, 돌봄 콘솔',
-        regularPriceText: '100만 원부터 | 약 1주',
+        regularPriceText: '50만 원부터 | 약 1주',
       },
       {
         number: '04',

@@ -51,7 +51,7 @@ These are visible Figma text (source 1), so they are on the site. Older notes ma
 
 ## F. Open sale (오픈 특가) upkeep
 
-- `src/content/overview.ts` → `services.promo.remaining`: lower it by 1 each time a sale-price project is signed (start 5, first come first served). The hero link and the Services tag show `남은 자리 N건`.
+- `src/content/overview.ts` → `services.promo.remaining`: lower it by 1 each time a sale-price project is signed (start 10, first come first served, review condition). The hero link and the Services tag show `남은 자리 N건`.
 - At `remaining: 0` the promo tag and hero link disappear and every card shows the regular price only (`30만 원부터`). No other edit is needed.
-- The sale ends 2027-03-31: set `remaining` to 0 after that date. Kmong uses the same 5 slots, so count Kmong orders too.
+- The sale ends 2027-03-31: set `remaining` to 0 after that date. Kmong uses the same 10 slots, so count Kmong orders too.
 - No VAT is charged (the user is not a registered business); shown prices are final.
