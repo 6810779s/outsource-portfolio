@@ -42,3 +42,20 @@
 - Tag Default: 글자 #71717A, 배경 #F4F4F5, 대비 약 4.4:1(13px 기준 4.5 미달).
 - Contact `응답 시간` 값: #71717A, 배경 #18181B, 대비 약 3.6:1.
 - Lighthouse 접근성 점수에 걸릴 수 있습니다. 글자색을 #6B6B73 정도로 아주 조금 어둡게 할지 리드 판단이 필요합니다.
+
+# 섹션 구현 결정 (Engineer B)
+
+## 케이스 상세: 템플릿 하나로 통일
+- 케이스 6개를 `src/pages/CasePage.tsx` 하나로 그립니다(`/work/<slug>/`, 없는 slug는 NotFoundPage).
+- Figma에서 Case 04~06만 다른 스타일 네 가지(Overview 표 구분선이 행 아래, RESULT 카드 accent 테두리, Tech points 위 선 1px `--color-border`, CTA 부제 #A1A1AA)는 **Case 01~03 스타일로 통일**했습니다(표 구분선은 행 사이, RESULT 테두리 기본 border, Tech points 위 선 2px `--color-text`, CTA 부제 white 70%). 스펙 3.5가 편집 흔적으로 판단해 통일을 권장한 부분입니다. Figma와의 차이로 기록합니다.
+- 케이스 페이지 상단에는 Overview와 같은 헤더(브랜드, 앵커 `/#work` 등, `상담 요청하기` 버튼)가 `Layout`에서 그대로 나옵니다(conversion.md 권장). 새 문구는 없습니다. `← 작업 사례로` 같은 뒤로가기 링크는 넣지 않았습니다.
+- 케이스 페이지 아래에도 같은 푸터를 둡니다(Figma 케이스 프레임에는 푸터 없음).
+- Cover 위 여백은 Overview Hero와 같은 80(모바일 48)입니다. Figma 케이스 프레임은 헤더 없이 padding 120에서 시작합니다.
+- 모바일(<768) Cover는 폰 이미지가 있는 케이스(01, 02, 04, 06)는 폰만, 없는 케이스(03, 05)는 브라우저 프레임만 보입니다(스펙 4절 추정).
+- Case 04 Grid B2(휴대폰 2대 묶음 이미지)는 옆 BrowserFrame 높이에 맞춰 `object-fit: contain`으로 넣고 배경을 `--color-placeholder`로 채웠습니다.
+
+## Overview
+- 데스크톱 Bento는 4트랙 그리드(464 | 112 | 112 | 464, gap 16)로 Figma의 720/464, 464/720, 592/592 행을 그대로 만듭니다. 1, 2행의 M 카드는 이미지가 행 높이를 채우고 Figma처럼 왼쪽 위 기준으로 잘립니다. 태블릿은 2열, 모바일은 1열이고 모바일 카드 순서는 CSS `order`(content `mobileOrder`)로 바꿉니다.
+- Contact 제목은 모바일에서도 2줄 강제 줄바꿈을 유지합니다(Figma 390 스크린샷 기준. 스펙 1.8의 "모바일은 공백으로 잇기"와 다름).
+- Trust 지표 1의 근거 `기업 홈페이지 v1, v2`는 Case 02 페이지로 가는 같은 탭 링크입니다(conversion.md 권장 10).
+- 태블릿(768~1023): Hero 1열(브라우저 프레임 폭 100%), Process, Services, Stack, Trust 2열, Contact 1열(버튼 맨 아래). 모두 추정입니다.
