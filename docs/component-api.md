@@ -11,8 +11,8 @@ Content(`src/content/*.ts`)와 Engineer B가 맞춰 쓰는 공용 컴포넌트 �
 | `asset(file)` | `'/outsource-portfolio/assets/' + file` |
 | `cx(...classes)` | 클래스 이름 합치기 |
 | `useDocumentTitle(title?)` | `"{title} \| EUN STUDIO"`. 인자 없으면 기본 사이트 제목 |
-| `targetProps(target)` | content의 `Target`을 `Button` props로: section `/#id`, home `/`, case `/work/{slug}`, external 새 탭, mailto(제목 인코딩) |
-| `casePath(slug)`, `sectionPath(id)` | `/work/{slug}`, `/#{id}` |
+| `targetProps(target)` | content의 `Target`을 `Button` props로: section `/#id`, home `/`, case `/work/{slug}/`, external 새 탭, mailto(제목 인코딩) |
+| `casePath(slug)`, `sectionPath(id)` | `/work/{slug}/`, `/#{id}` |
 
 예: `<Button {...targetProps(cta.target)} variant={cta.variant} arrow={cta.arrow}>{cta.label}</Button>`
 

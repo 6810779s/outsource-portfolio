@@ -14,7 +14,7 @@
 ## 라우터: BrowserRouter + 404.html 폴백
 - `react-router` 7, `<BrowserRouter basename="/outsource-portfolio">`. 라우트: `/`(Overview), `/work/:slug`(케이스 상세), 그 외 NotFound. 개발 모드에서만 `/dev/components`(컴포넌트 확인 페이지).
 - HashRouter를 쓰지 않은 이유: Overview는 `#work`, `#contact` 같은 **섹션 앵커**가 핵심 내비게이션입니다. HashRouter는 URL 해시를 라우팅에 쓰므로 앵커와 충돌하고(`/#/work/x#contact` 같은 형태), 공유 URL도 지저분해집니다.
-- GitHub Pages 딥링크는 `public/404.html`(spa-github-pages 방식, 첫 경로 조각 `outsource-portfolio` 유지)이 `/?/work/x`로 보내고, `index.html`의 인라인 스크립트가 원래 경로로 되돌립니다. 케이스 URL을 직접 열면 GitHub Pages가 한 번 404 상태로 응답한다는 한계가 있습니다(검색 노출에는 sitemap과 Overview 링크로 충분하다고 판단).
+- GitHub Pages 딥링크는 `public/404.html`(spa-github-pages 방식, 첫 경로 조각 `outsource-portfolio` 유지)이 `/?/work/x`로 보내고, `index.html`의 인라인 스크립트가 원래 경로로 되돌립니다. 케이스 URL은 빌드 후 `scripts/prerender-meta.mjs`가 `dist/work/<slug>/index.html`을 만들어 200으로 응답합니다(Engineer B, 아래 참고). 404.html 폴백은 그 밖의 경로에만 쓰입니다.
 - 앵커는 어느 페이지에서나 `/#id`로 링크합니다. `ScrollToTop`이 해시가 있으면 해당 요소로, 없으면 맨 위로 스크롤합니다.
 
 ## 에셋 경로

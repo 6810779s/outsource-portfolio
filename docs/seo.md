@@ -3,7 +3,7 @@
 Data source: `src/content/site.ts` (`site.seo`) and `src/content/cases.ts` (`case.seo`). Keep this document and those files in step.
 
 - Site URL: `https://6810779s.github.io/outsource-portfolio/` (Vite `base: '/outsource-portfolio/'`)
-- Router: `BrowserRouter` with `basename` plus `public/404.html` SPA fallback (see `src/main.tsx`). Case URL: `/outsource-portfolio/cases/<slug>/`.
+- Router: `BrowserRouter` with `basename` plus `public/404.html` SPA fallback (see `src/main.tsx`). Case URL: `/outsource-portfolio/work/<slug>/`.
 - Every title and description below is built from Figma text only (hero headline, audience line, intro, each case summary).
 
 ## 1. `index.html` `<head>` (Overview, also the default for every page)
@@ -46,7 +46,7 @@ Data source: `src/content/site.ts` (`site.seo`) and `src/content/cases.ts` (`cas
 
 Notes
 - `og:description` is shorter than the meta description on purpose: Kakao and Slack cut previews at about 80 characters, so it leads with the headline.
-- `src/lib/useDocumentTitle.ts` falls back to `EUN STUDIO | 프론트엔드 중심 풀스택 개발자`. Use `site.seo.title` there so the tab title on `/` matches the `<title>` above.
+- `src/lib/useDocumentTitle.ts` falls back to `site.seo.title`, so the tab title on `/` matches the `<title>` above (done).
 - Optional structured data (all values already public on the site):
 
 ```html
@@ -66,7 +66,7 @@ Notes
 
 ## 2. Case pages
 
-Pattern: `<title>{case title} | EUN STUDIO</title>`, description = the Figma cover summary, canonical = `https://6810779s.github.io/outsource-portfolio/cases/<slug>/`, `og:type` = `article`, `og:image` = the shared `og-image.png` (no per-case OG images exist; the cover JPGs are 16:10, not 1.91:1).
+Pattern: `<title>{case title} | EUN STUDIO</title>`, description = the Figma cover summary, canonical = `https://6810779s.github.io/outsource-portfolio/work/<slug>/`, `og:type` = `article`, `og:image` = the shared `og-image.png` (no per-case OG images exist; the cover JPGs are 16:10, not 1.91:1).
 
 | slug | title | description |
 |---|---|---|
@@ -79,11 +79,15 @@ Pattern: `<title>{case title} | EUN STUDIO</title>`, description = the Figma cov
 
 (`\|` in the table is a literal `|`.)
 
-### Required: prerender a static HTML file per case
+### Done: static HTML per case (`scripts/prerender-meta.mjs`)
 
-**Problem.** With `BrowserRouter` on GitHub Pages, `/outsource-portfolio/cases/<slug>` has no file, so Pages serves `404.html` **with HTTP status 404**, which then redirects to `/?/cases/<slug>`. Google does not index 404 responses, and Kakao, Slack and Facebook link previews do not run JavaScript, so every shared case link would show the Overview title and image (or nothing).
+`npm run build` runs `tsc -b && vite build && node scripts/prerender-meta.mjs`. The script reads `cases` and `caseCanonical()` from `src/content/` and writes `dist/work/<slug>/index.html` with the title, description, canonical, `og:type` (`article`), `og:url`, `og:title`, `og:description`, `twitter:title` and `twitter:description` of that case. Routes are `/work/<slug>/` (trailing slash, `casePath()` in `src/lib/target.ts`), the same URLs as the canonical and `public/sitemap.xml`. The `404.html` redirect only runs for paths that have no file, so it never touches these six URLs; `/work/<slug>` without the slash is redirected by GitHub Pages to the folder. The background below is kept for reference.
 
-**Fix (recommended, small).** After `vite build`, copy `dist/index.html` to `dist/cases/<slug>/index.html` for each slug and replace, in each copy: `<title>`, `meta[name=description]`, `link[rel=canonical]`, `og:url`, `og:title`, `og:description`, `og:type` (`article`), `twitter:title`, `twitter:description`. Pages then serves those URLs with status 200 and the right preview. Can be a ~30-line Vite plugin (`closeBundle` hook) that imports `cases` from `src/content/cases.ts`, or a `scripts/prerender-cases.mjs` run in `npm run build`. Links inside the site should point to `cases/<slug>/` (trailing slash) so the canonical and the served file agree; `caseCanonical()` in `site.ts` already returns that form.
+### Background: why a static HTML file per case
+
+**Problem.** With `BrowserRouter` on GitHub Pages, `/outsource-portfolio/work/<slug>` has no file, so Pages serves `404.html` **with HTTP status 404**, which then redirects to `/?/work/<slug>`. Google does not index 404 responses, and Kakao, Slack and Facebook link previews do not run JavaScript, so every shared case link would show the Overview title and image (or nothing).
+
+**Fix (recommended, small).** After `vite build`, copy `dist/index.html` to `dist/work/<slug>/index.html` for each slug and replace, in each copy: `<title>`, `meta[name=description]`, `link[rel=canonical]`, `og:url`, `og:title`, `og:description`, `og:type` (`article`), `twitter:title`, `twitter:description`. Pages then serves those URLs with status 200 and the right preview. Can be a ~30-line Vite plugin (`closeBundle` hook) that imports `cases` from `src/content/cases.ts`, or a `scripts/prerender-cases.mjs` run in `npm run build`. Links inside the site should point to `work/<slug>/` (trailing slash) so the canonical and the served file agree; `caseCanonical()` in `site.ts` already returns that form.
 
 At runtime the case page should still set `document.title` and `meta[name=description]` from `case.seo` for in-app navigation.
 
@@ -102,7 +106,7 @@ If this step is not built, remove the six case URLs from `public/sitemap.xml` (a
 GitHub Pages note: a project site (`/outsource-portfolio/`) cannot serve the domain-root `/robots.txt`; crawlers read `https://6810779s.github.io/robots.txt`, which belongs to the user site repo (`6810779s.github.io`, if any). The file here is still useful because the sitemap is submitted directly in Search Console. Submit `https://6810779s.github.io/outsource-portfolio/sitemap.xml` there after the first deploy.
 
 ## 4. Checklist after deploy
-- [ ] `curl -I https://6810779s.github.io/outsource-portfolio/cases/bfk-homepage-cms/` returns 200, and its HTML `<title>` is the case title.
+- [ ] `curl -I https://6810779s.github.io/outsource-portfolio/work/bfk-homepage-cms/` returns 200, and its HTML `<title>` is the case title.
 - [ ] Kakao link preview (developers.kakao.com sharing debugger) and the Facebook sharing debugger show `og-image.png` and the Korean title for `/` and one case URL.
 - [ ] Lighthouse SEO 100 on `/` (lang, description, canonical, link text, image alt).
 - [ ] Search Console: add the URL-prefix property `https://6810779s.github.io/outsource-portfolio/`, submit the sitemap.

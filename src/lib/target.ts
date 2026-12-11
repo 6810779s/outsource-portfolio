@@ -5,7 +5,7 @@ export type TargetProps = { to: string; href?: never; external?: never } | { hre
 
 /** In-app path for a case detail page. */
 export function casePath(slug: string): string {
-  return `/work/${slug}`
+  return `/work/${slug}/`
 }
 
 /** In-app path for an Overview section anchor (works from any page). */
@@ -16,7 +16,7 @@ export function sectionPath(id: string): string {
 /**
  * Map a content `Target` to link props:
  *   <Button {...targetProps(cta.target)} variant={cta.variant} arrow={cta.arrow}>{cta.label}</Button>
- * section -> `/#id`, home -> `/`, case -> `/work/slug` (router links);
+ * section -> `/#id`, home -> `/`, case -> `/work/slug/` (router links);
  * external -> new tab; mailto -> `mailto:` with an encoded subject.
  */
 export function targetProps(target: Target): TargetProps {

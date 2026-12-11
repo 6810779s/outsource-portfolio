@@ -71,7 +71,7 @@ export function mailtoHref(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
 }
 
-/** Absolute canonical URL for a case page. Trailing slash matches the prerendered cases/<slug>/index.html (see docs/seo.md). */
+/** Absolute canonical URL for a case page. Trailing slash matches the prerendered work/<slug>/index.html (see docs/seo.md). */
 export function caseCanonical(slug: string): string {
-  return `${SITE_URL}cases/${slug}/`;
+  return `${SITE_URL}work/${slug}/`;
 }

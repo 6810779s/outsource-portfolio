@@ -61,7 +61,7 @@ Implementation notes for Engineer A
 | `https://github.com/6810779s` | Contact row | 200 |
 | `mailto:6810779s@naver.com?subject=…` | Contact button, email row | format checked; encoded subject decodes to `[외주 문의] ` |
 | `#work`, `#process`, `#services`, `#stack`, `#trust`, `#contact` | Nav, hero, bento CTA, case CTA | Section ids must exist in the Overview page (spec 1, "권장 앵커 id"). Verify in QA. |
-| `cases/<slug>/` x 6 | Work cards | Routes must exist; see `docs/seo.md` 2 about serving them with status 200. |
+| `work/<slug>/` x 6 | Work cards | Routes must exist; see `docs/seo.md` 2 about serving them with status 200. |
 | `https://6810779s.github.io/outsource-portfolio/` | canonical, OG | 404 today (not deployed yet). Recheck after the first deploy. |
 
 Not links on purpose: Case 02 `비공개 (고객사 요청)`, Case 03, 04, 05 live link rows, all BrowserFrame URL bars (decoration only, never clickable; several are `example.com` or local labels).
