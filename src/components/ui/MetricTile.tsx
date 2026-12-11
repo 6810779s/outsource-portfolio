@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { cx } from '../../lib/cx'
 import styles from './MetricTile.module.css'
 
@@ -14,12 +15,14 @@ export interface MetricTileProps {
   note?: string
   /** Make the note a link (new tab), e.g. https://www.biblesforkorea.org */
   noteHref?: string
+  /** Make the note an in-app link (same tab), e.g. a case page. */
+  noteTo?: string
   as?: 'li' | 'div'
   className?: string
 }
 
 /** Figma MetricTile (9:64). Surface card with shadow-less border, radius 16, padding 24, gap 8. */
-export function MetricTile({ value, unit, textValue, label, note, noteHref, as: El = 'li', className }: MetricTileProps) {
+export function MetricTile({ value, unit, textValue, label, note, noteHref, noteTo, as: El = 'li', className }: MetricTileProps) {
   return (
     <El className={cx(styles.tile, className)}>
       <p className={styles.valueRow}>
@@ -34,7 +37,11 @@ export function MetricTile({ value, unit, textValue, label, note, noteHref, as: 
       </p>
       <p className="t-body-16-strong">{label}</p>
       {note &&
-        (noteHref ? (
+        (noteTo ? (
+          <Link className={cx('t-caption-12', 'c-muted', styles.noteLink)} to={noteTo}>
+            {note}
+          </Link>
+        ) : noteHref ? (
           <a className={cx('t-caption-12', 'c-muted', styles.noteLink)} href={noteHref} target="_blank" rel="noopener noreferrer">
             {note}
           </a>

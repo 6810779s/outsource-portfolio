@@ -48,7 +48,8 @@
 .fill .img {
   position: absolute;
   inset: 0;
-  object-position: center;
+  /* Figma crops the tall M cards from the top-left of the screenshot */
+  object-position: left top;
 }
 
 .body {
@@ -125,8 +126,8 @@
   letter-spacing: var(--text-body-14-ls);
 }
 
-/* ---- Mobile (< 768): M or S, image always 16:10 ---- */
-@media (max-width: 767px) {
+/* ---- Tablet and mobile (< 1024): 2 or 1 equal columns, image always 16:10 ---- */
+@media (max-width: 1023px) {
   .fill .media {
     flex: none;
     aspect-ratio: 16 / 10;
@@ -136,6 +137,10 @@
   .fill .img {
     object-position: top center;
   }
+}
+
+/* ---- Mobile (< 768): M or S ---- */
+@media (max-width: 767px) {
 
   .mobileM .body {
     gap: var(--space-12);

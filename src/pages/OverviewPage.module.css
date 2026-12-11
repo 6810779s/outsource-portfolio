@@ -1,4 +1,11 @@
-/* Placeholder layout for the shell. Engineer B owns the final section styles. */
+/* Overview page layout (Figma 02 Overview). Desktop >= 1024, tablet 768-1023 (inferred), mobile < 768. */
+
+/* Forced line breaks (hero headline 4 lines, contact title 2 lines), kept on mobile as in Figma 390. */
+.line {
+  display: block;
+}
+
+/* ---------- Hero ---------- */
 .hero {
   padding-top: var(--space-80);
 }
@@ -25,6 +32,7 @@
 
 .heroBrowser {
   flex: 0 1 600px;
+  min-width: 0;
   margin-left: auto;
 }
 
@@ -39,28 +47,209 @@
   margin-top: var(--space-80);
 }
 
+/* ---------- Shared ---------- */
 .body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-48);
   margin-top: var(--section-head-gap);
 }
 
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16);
+}
+
+/* ---------- Work: bento ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: 464fr 112fr 112fr 464fr;
+  gap: var(--space-16);
+  margin-top: var(--section-head-gap);
+}
+
+.bentoItem {
+  display: flex;
+  min-width: 0;
+}
+
+.bentoCard {
+  flex: 1 1 auto;
+}
+
+.r1Wide { grid-column: 1 / 4; }
+.r1Narrow { grid-column: 4 / 5; }
+.r2Narrow { grid-column: 1 / 2; }
+.r2Wide { grid-column: 2 / 5; }
+.r3Left { grid-column: 1 / 3; }
+.r3Right { grid-column: 3 / 5; }
+
+.privateNote {
+  margin-top: var(--space-16);
+}
+
+.workCta {
+  margin-top: var(--space-48);
+}
+
+/* ---------- Process ---------- */
+.process {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-16);
+}
+
+/* ---------- Services ---------- */
+.servicesHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-20);
+}
+
+.promo {
+  white-space: normal;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16);
+}
+
+.serviceNote {
+  margin-top: var(--space-16);
+}
+
+/* ---------- Trust ---------- */
+.trustList {
+  margin-top: var(--space-48);
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  grid-template-areas:
+    'text rows'
+    'cta rows';
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-64);
+  row-gap: var(--space-24);
+  padding: 64px;
+  border-radius: var(--radius-24);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+}
+
+.contactText {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.contactEyebrow {
+  color: var(--color-dark-eyebrow);
+}
+
+.contactBody {
+  color: var(--color-dark-muted);
+}
+
+.contactRows {
+  grid-area: rows;
+  align-self: start;
+}
+
+.contactRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-dark-divider);
+}
+
+.contactLabel {
+  color: var(--color-dark-muted);
+}
+
+.contactRow dd {
+  margin: 0;
+}
+
+.contactValue {
+  color: var(--color-on-dark);
+}
+
+/* Figma paints 응답 시간 muted (#71717A, 3.6:1 on #18181B). Lifted to just pass 4.5:1 (docs/decisions.md). */
+.contactMuted {
+  color: #80808a;
+}
+
+.contactLink {
+  overflow-wrap: anywhere;
+}
+
+.contactLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contactLink:focus-visible {
+  outline-color: var(--color-dark-eyebrow);
+}
+
+.contactCta {
+  grid-area: cta;
+  align-self: start;
+}
+
+/* ---------- Tablet (768-1023, inferred) ---------- */
 @media (max-width: 1023px) {
   .heroRow {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .heroText {
+    flex: none;
+    max-width: 640px;
+  }
+
   .heroBrowser {
     flex: none;
     margin-left: 0;
   }
+
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bentoItem {
+    grid-column: auto;
+  }
+
+  .process,
+  .services,
+  .three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'text'
+      'rows'
+      'cta';
+    grid-template-rows: auto;
+    row-gap: var(--space-32);
+    padding: 48px;
+  }
 }
 
+/* ---------- Mobile (< 768, Figma 390) ---------- */
 @media (max-width: 767px) {
   .hero {
-    padding-top: var(--space-24);
+    padding-top: var(--space-40);
   }
 
   .heroText {
@@ -68,7 +257,7 @@
     align-items: stretch;
   }
 
-  .heroText > :first-child {
+  .heroTag {
     align-self: flex-start;
   }
 
@@ -84,13 +273,51 @@
   .heroPhone {
     display: flex;
     justify-content: center;
+    margin-top: var(--space-40);
     padding: 24px 0;
     border-radius: var(--radius-20);
     background: var(--color-accent-soft);
   }
 
+  .heroRow {
+    gap: 0;
+  }
+
   .metrics {
     grid-template-columns: 1fr;
     gap: var(--space-12);
+    margin-top: var(--space-40);
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .bentoItem {
+    order: var(--m-order);
+  }
+
+  .process,
+  .services,
+  .three {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .trustList {
+    margin-top: var(--space-32);
+  }
+
+  .contact {
+    padding: 40px 24px;
+    border-radius: var(--radius-20);
+  }
+
+  .contactText {
+    gap: var(--space-16);
+  }
+
+  .contactRow {
+    padding: 16px 0;
   }
 }

@@ -33,6 +33,8 @@ export interface BentoCardProps {
   fillImage?: boolean
   /** Heading level for the title. Default `h3`. */
   level?: 'h2' | 'h3'
+  /** `sizes` for the responsive image (rendered width per breakpoint). */
+  sizes?: string
   className?: string
 }
 
@@ -49,6 +51,7 @@ export function BentoCard({
   mobileSize,
   fillImage = false,
   level: H = 'h3',
+  sizes,
   className,
 }: BentoCardProps) {
   const mobile = mobileSize ?? (size === 'L' ? 'M' : 'S')
@@ -69,6 +72,7 @@ export function BentoCard({
           alt={image.alt}
           width={image.width}
           height={image.height}
+          sizes={sizes}
           className={styles.img}
         />
       </div>

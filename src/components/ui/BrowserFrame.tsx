@@ -17,6 +17,8 @@ export interface BrowserFrameProps {
   priority?: boolean
   /** Drop the card shadow (default: Shadow/Card). */
   flat?: boolean
+  /** `sizes` for the responsive image (rendered width per breakpoint). */
+  sizes?: string
   className?: string
   style?: CSSProperties
 }
@@ -34,6 +36,7 @@ export function BrowserFrame({
   height,
   priority,
   flat,
+  sizes,
   className,
   style,
 }: BrowserFrameProps) {
@@ -45,7 +48,7 @@ export function BrowserFrame({
         <span className={styles.spacer} />
       </div>
       <div className={styles.screen}>
-        <Img src={src} alt={alt} width={width} height={height} priority={priority} className={styles.img} />
+        <Img src={src} alt={alt} width={width} height={height} priority={priority} sizes={sizes} className={styles.img} />
       </div>
     </div>
   )
