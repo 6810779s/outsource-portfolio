@@ -39,6 +39,8 @@ export function CoverVisual({ browser, mobile, browserWidth, className }: CoverV
           alt={browser.alt}
           width={browser.width}
           height={browser.height}
+          // hidden below 768 when the phone is shown: smallest WebP there
+          sizes={mobile ? '(max-width: 767px) 1px, (max-width: 1023px) 100vw, 1080px' : '(max-width: 1023px) 100vw, 1200px'}
           priority
         />
       </div>

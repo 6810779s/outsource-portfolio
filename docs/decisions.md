@@ -59,3 +59,9 @@
 - Contact 제목은 모바일에서도 2줄 강제 줄바꿈을 유지합니다(Figma 390 스크린샷 기준. 스펙 1.8의 "모바일은 공백으로 잇기"와 다름).
 - Trust 지표 1의 근거 `기업 홈페이지 v1, v2`는 Case 02 페이지로 가는 같은 탭 링크입니다(conversion.md 권장 10).
 - 태블릿(768~1023): Hero 1열(브라우저 프레임 폭 100%), Process, Services, Stack, Trust 2열, Contact 1열(버튼 맨 아래). 모두 추정입니다.
+
+## 이미지 성능 (WebP)
+- `npm run images`(`scripts/build-webp.mjs`, sharp)가 `public/assets`의 JPG/PNG 옆에 `name.webp`(원본 크기)와 `name-800.webp`, `name-1600.webp`(원본이 그보다 넓을 때)를 만듭니다. 결과 파일은 커밋합니다(배포 때 sharp를 돌리지 않음). 이미지를 바꾸면 다시 실행하세요.
+- `<Img>`는 `<picture>`(`display: contents`) + WebP `srcset`/`sizes`를 내고, 원본 JPG/PNG는 fallback으로 남깁니다. 모든 이미지에 width/height, Hero와 케이스 Cover만 eager + `fetchpriority="high"`, 나머지는 lazy.
+- 원본 크기 합계 4,521KB → WebP 1,359KB(-70%). 폰 PNG는 502KB → 29KB, 701KB → 45KB 등. Overview 첫 화면 이미지 전송량은 모바일(375, DPR 3) 약 270KB, 데스크톱(1440, DPR 1) 약 150KB. LCP 요소는 모바일 `case01-cover-mobile.webp`, 데스크톱 `case01-cover-desktop-800.webp`, CLS 0.00(Playwright 측정).
+- 모바일에서 숨는 Hero/Cover 브라우저 프레임은 eager라서 내려받긴 하므로, `sizes`에 `(max-width: 767px) 1px`를 넣어 가장 작은 800w만 받게 했습니다.

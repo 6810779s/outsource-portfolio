@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/prerender-meta.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "images": "node scripts/build-webp.mjs",
+    "qa:shots": "node scripts/qa-shots.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.1",

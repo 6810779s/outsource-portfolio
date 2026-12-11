@@ -25,6 +25,9 @@ import { casePath, targetProps } from '../lib/target'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import styles from './OverviewPage.module.css'
 
+/** The hero BrowserFrame is display:none below 768 but eager: let the browser pick the smallest WebP there. */
+const HIDDEN_ON_MOBILE = '(max-width: 767px) 1px'
+
 /** Desktop bento placement on a 4-track grid (464 | 112 | 112 | 464, gap 16 = Figma 720/464, 464/720, 592/592). */
 const BENTO_AREA: Record<number, string> = {
   1: styles.r1Wide,
@@ -90,7 +93,7 @@ export function OverviewPage() {
             alt={hero.visual.desktop.image.alt}
             width={hero.visual.desktop.image.width}
             height={hero.visual.desktop.image.height}
-            sizes="(max-width: 1023px) 100vw, 600px"
+            sizes={HIDDEN_ON_MOBILE + ', (max-width: 1023px) 100vw, 600px'}
             priority
           />
           <div className={styles.heroPhone}>
