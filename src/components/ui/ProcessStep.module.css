@@ -1,4 +1,5 @@
 .step {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
@@ -7,6 +8,31 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-16);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.step:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.2);
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-family: var(--font-display, inherit);
+  font-weight: var(--fw-bold);
+  font-size: 15px;
+  line-height: 1;
 }
 
 .desc {
@@ -16,12 +42,73 @@
 .deliverable {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  padding: 8px 12px;
+  gap: 4px;
+  padding: 10px 12px;
   border-radius: var(--radius-8);
   background: var(--color-bg);
 }
 
 .deliverable dd {
   margin: 0;
+}
+
+/* Mobile: vertical timeline instead of stacked cards */
+@media (max-width: 767px) {
+  .step {
+    gap: 6px;
+    padding: 0 0 28px 56px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .step:hover {
+    box-shadow: none;
+  }
+
+  .num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    background: var(--color-accent);
+    color: var(--color-on-dark);
+    box-shadow: 0 0 0 5px var(--color-bg);
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: 4px;
+    left: 19px;
+    width: 2px;
+    border-radius: 1px;
+    background: #dbeafe;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step:last-child::before {
+    display: none;
+  }
+
+  .step h3 {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+
+  .deliverable {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
 }

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '../ui/Button'
 import { Container } from './Container'
@@ -30,7 +31,8 @@ const DEFAULT_NAV: HeaderNavItem[] = [
 
 /**
  * Site header (Figma Nav in Hero): brand left, anchors center (>= 900px), Primary CTA right.
- * Not sticky (Figma does not define it). Mobile: 2-line brand + `문의` button, no hamburger (none in Figma).
+ * Sticky with a blurred background; a hairline border appears once the page scrolls (design pass 2026-12-11).
+ * Mobile: one-line brand + compact `문의` button, no hamburger (none in Figma).
  * Brand text replaced with EUN STUDIO per brief.
  */
 export function Header({
@@ -41,8 +43,15 @@ export function Header({
   ctaLabel = '상담 요청하기',
   ctaLabelMobile = '문의',
 }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-scrolled={scrolled || undefined}>
       <Container className={styles.inner}>
         <Link to="/" className={styles.brand} aria-label={`${brand} 홈`}>
           <span className={styles.brandName}>{brand}</span>

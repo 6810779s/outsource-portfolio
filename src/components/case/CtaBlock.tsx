@@ -26,7 +26,7 @@ export function CtaBlock({
   className,
 }: CtaBlockProps) {
   return (
-    <div className={cx(styles.block, className)}>
+    <div className={cx(styles.block, className)} data-cta-zone>
       <h2 id={titleId} className="t-display-32">
         {title}
       </h2>

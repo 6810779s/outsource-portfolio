@@ -32,8 +32,10 @@ export function ServiceCard({
 }: ServiceCardProps) {
   return (
     <El className={cx(styles.card, className)}>
-      <p className={cx('t-label-12', 'c-accent')}>{number}</p>
-      <h3 className="t-heading-20">{title}</h3>
+      <div className={styles.head}>
+        <p className={cx('t-label-12', styles.num)}>{number}</p>
+        <h3 className="t-heading-20">{title}</h3>
+      </div>
       <p className={cx('t-body-16', 'c-muted', styles.desc)}>{description}</p>
       <p className={styles.price}>
         {salePrice ? (
@@ -41,12 +43,15 @@ export function ServiceCard({
             <span className="sr-only">정상가 </span>
             <s className={cx('t-caption-13', 'c-muted')}>{regularPrice}</s>
             <span className="sr-only">, 할인가 </span>
-            <strong className={cx('t-body-16-strong', 'c-accent')}>{salePrice}</strong>
+            <strong className={styles.amount}>{salePrice}</strong>
           </>
         ) : (
-          <strong className={cx('t-body-16-strong', 'c-accent')}>{regularPrice}부터</strong>
+          <strong className={styles.amount}>{regularPrice}부터</strong>
         )}
-        <span className={cx('t-caption-13', 'c-muted')}>{duration}</span>
+        <span className={cx('t-caption-13', 'c-muted', styles.duration)}>
+          <span className={styles.sep} aria-hidden="true">|</span>
+          {duration.replace(/^\|\s*/, '')}
+        </span>
       </p>
       <p className={cx('t-caption-13', 'c-muted', styles.related)}>{related}</p>
     </El>

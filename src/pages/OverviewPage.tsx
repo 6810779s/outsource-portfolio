@@ -10,7 +10,6 @@ import { BentoCard } from '../components/ui/BentoCard'
 import { BrowserFrame } from '../components/ui/BrowserFrame'
 import { Button } from '../components/ui/Button'
 import { CtaBar } from '../components/ui/CtaBar'
-import { InfoCard } from '../components/ui/InfoCard'
 import { MetricTile } from '../components/ui/MetricTile'
 import { MobileFrame } from '../components/ui/MobileFrame'
 import { ProcessStep } from '../components/ui/ProcessStep'
@@ -39,9 +38,9 @@ const BENTO_AREA: Record<number, string> = {
   6: styles.r3Right,
 }
 
-function MetricItem({ metric }: { metric: Metric }) {
+function MetricItem({ metric, className }: { metric: Metric; className?: string }) {
   const t = metric.noteTarget
-  const common = { label: metric.label, note: metric.note }
+  const common = { label: metric.label, note: metric.note, className }
   const link =
     t?.type === 'external' ? { noteHref: t.url } : t?.type === 'case' ? { noteTo: casePath(t.slug) } : {}
   return metric.kind === 'text' ? (
@@ -88,8 +87,14 @@ export function OverviewPage() {
               ))}
             </div>
             {promoOn && (
-              <Link to={targetProps({ type: 'section', id: 'services' }).to ?? '/#services'} className={cx('t-caption-13', styles.heroPromo)}>
-                오픈 특가 진행 중, 남은 자리 {services.promo.remaining}건 <span aria-hidden="true">→</span> 가격 보기
+              <Link to={targetProps({ type: 'section', id: 'services' }).to ?? '/#services'} className={styles.heroPromo}>
+                <span className={styles.heroPromoDot} aria-hidden="true" />
+                <span>
+                  오픈 특가 진행 중 <span className={styles.heroPromoSep}>|</span> 남은 자리 <strong>{services.promo.remaining}건</strong>
+                </span>
+                <span className={styles.heroPromoMore}>
+                  가격 보기 <span aria-hidden="true">→</span>
+                </span>
               </Link>
             )}
           </div>
@@ -109,14 +114,14 @@ export function OverviewPage() {
               alt={hero.visual.mobile.image.alt}
               width={hero.visual.mobile.image.width}
               height={hero.visual.mobile.image.height}
-              displayWidth={257}
+              displayWidth={240}
               priority
             />
           </div>
         </div>
         <ul className={styles.metrics}>
           {hero.metrics.map((m) => (
-            <MetricItem key={m.label} metric={m} />
+            <MetricItem key={m.label} metric={m} className={styles.metric} />
           ))}
         </ul>
       </Section>
@@ -140,7 +145,7 @@ export function OverviewPage() {
                 metaLeft={card.metaLeft}
                 metaRight={card.metaRight}
                 size={card.size}
-                mobileSize={card.mobileOrder <= 2 ? 'M' : 'S'}
+                mobileSize="S"
                 fillImage={card.size === 'M' && card.desktopOrder <= 4}
                 sizes={
                   card.size === 'L'
@@ -196,7 +201,18 @@ export function OverviewPage() {
             />
           ))}
         </ul>
-        <InfoCard as="div" className={styles.designNotice} title={services.design.title} body={services.design.body} />
+        <div className={styles.designNotice}>
+          <span className={styles.designIcon} aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+          </span>
+          <div className={styles.designText}>
+            <h3 className="t-heading-20">{services.design.title}</h3>
+            <p className={cx('t-body-16', styles.designBody)}>{services.design.body}</p>
+          </div>
+        </div>
         <p className={cx('t-caption-13', 'c-muted', styles.serviceNote)}>{services.note}</p>
       </Section>
 
@@ -213,7 +229,7 @@ export function OverviewPage() {
 
       {/* Contact (14:883 / 16:480) */}
       <Section id="contact" labelledBy="contact-title">
-        <div className={styles.contact}>
+        <div className={styles.contact} data-cta-zone>
           <div className={styles.contactText}>
             <p className={cx('t-label-12', styles.contactEyebrow)}>{contact.eyebrow}</p>
             <h2 id="contact-title" className="t-display-section">

@@ -8,6 +8,7 @@
 /* ---------- Hero ---------- */
 .hero {
   padding-top: var(--space-80);
+  overflow-x: clip; /* keep the hero glow from causing horizontal scroll */
 }
 
 .heroRow {
@@ -31,20 +32,57 @@
 }
 
 .heroBrowser {
+  position: relative;
   flex: 0 1 600px;
   min-width: 0;
   margin-left: auto;
+}
+
+/* Soft glow behind the hero screenshot */
+.heroRow {
+  position: relative;
+}
+
+.heroRow::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -140px;
+  width: 820px;
+  height: 640px;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(closest-side at 60% 45%, rgba(37, 99, 235, 0.2), transparent 72%),
+    radial-gradient(closest-side at 30% 75%, rgba(147, 197, 253, 0.45), transparent 78%);
+  filter: blur(12px);
+  pointer-events: none;
 }
 
 .heroPhone {
   display: none;
 }
 
+/* Hero metrics: one card split into three columns */
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-16);
   margin-top: var(--space-80);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-card);
+}
+
+.metric {
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.metric + .metric {
+  border-left: 1px solid var(--color-border);
 }
 
 /* ---------- Shared ---------- */
@@ -112,15 +150,71 @@
   gap: var(--space-8) var(--space-12);
 }
 
+/* Hero promo chip (links to #services) */
 .heroPromo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: calc(var(--space-12) * -1);
+  padding: 8px 14px 8px 12px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-caption-13-size);
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.heroPromo strong {
   color: var(--color-accent);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .heroPromo:hover {
-  text-decoration-thickness: 2px;
+  border-color: #93c5fd;
+  box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.25);
+}
+
+.heroPromoDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.heroPromoDot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--color-success);
+  opacity: 0.25;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.6); opacity: 0.35; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.heroPromoSep {
+  color: #d4d4d8;
+}
+
+.heroPromoMore {
+  color: var(--color-accent);
+  font-weight: var(--fw-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroPromoDot::after {
+    animation: none;
+  }
 }
 
 .services {
@@ -129,8 +223,45 @@
   gap: var(--space-16);
 }
 
+/* Cards share row tracks so the price boxes line up across a row */
+.services > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-12);
+}
+
 .designNotice {
+  display: flex;
+  gap: var(--space-20);
   margin-top: var(--space-16);
+  padding: 28px 32px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-16);
+  background: linear-gradient(135deg, var(--color-accent-soft) 0%, #f5f9ff 60%, var(--color-surface) 100%);
+}
+
+.designIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.designText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.designBody {
+  color: #3f3f46;
 }
 
 .serviceNote {
@@ -233,6 +364,10 @@
     margin-left: 0;
   }
 
+  .heroRow::before {
+    display: none;
+  }
+
   .bento {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -283,23 +418,67 @@
     display: none;
   }
 
+  /* Phone rises from the bottom of a soft panel; cropped so it does not fill the screen */
   .heroPhone {
     display: flex;
     justify-content: center;
-    margin-top: var(--space-40);
-    padding: 24px 0;
+    align-items: flex-start;
+    height: 300px;
+    margin-top: var(--space-32);
+    padding-top: 28px;
+    overflow: hidden;
     border-radius: var(--radius-20);
-    background: var(--color-accent-soft);
+    background:
+      radial-gradient(120% 90% at 50% 0%, #dbeafe 0%, var(--color-accent-soft) 55%, #f8fafc 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
   }
 
   .heroRow {
     gap: 0;
   }
 
+  .heroRow::before {
+    display: none;
+  }
+
+  .heroPromo {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
   .metrics {
-    grid-template-columns: 1fr;
-    gap: var(--space-12);
-    margin-top: var(--space-40);
+    margin-top: var(--space-24);
+  }
+
+  .metric {
+    gap: 2px;
+    padding: 16px 8px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .metric :global(.t-metric-48) {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .metric [class*='unit'] {
+    font-size: 15px;
+  }
+
+  .metric > p:nth-of-type(2) {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .metric > p:first-child {
+    justify-content: center;
+  }
+
+  .metric > p:nth-of-type(3),
+  .metric > a {
+    display: none;
   }
 
   .bento {
@@ -315,6 +494,21 @@
   .three {
     grid-template-columns: 1fr;
     gap: var(--space-12);
+  }
+
+  .process {
+    gap: 0;
+  }
+
+  .designNotice {
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: 24px 20px;
+  }
+
+  .designBody {
+    font-size: var(--text-body-14-size);
+    line-height: 1.65;
   }
 
   .contact {

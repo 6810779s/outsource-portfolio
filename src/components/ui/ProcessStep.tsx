@@ -17,7 +17,7 @@ export interface ProcessStepProps {
 export function ProcessStep({ number, title, description, deliverable, as: El = 'li', className }: ProcessStepProps) {
   return (
     <El className={cx(styles.step, className)}>
-      <p className={cx('t-heading-20', 'c-accent')} aria-hidden="true">
+      <p className={styles.num} aria-hidden="true">
         {number}
       </p>
       <h3 className="t-heading-20">

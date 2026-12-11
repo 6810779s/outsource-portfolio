@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { MobileCta } from './MobileCta'
 import { ScrollToTop } from './ScrollToTop'
 import { SkipLink } from './SkipLink'
 
@@ -15,6 +16,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <MobileCta />
     </>
   )
 }

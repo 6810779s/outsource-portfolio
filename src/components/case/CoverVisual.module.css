@@ -25,10 +25,19 @@
 }
 
 @media (max-width: 767px) {
+  /* Same cropped panel as the Overview hero phone */
   .withPhone {
     aspect-ratio: auto;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    height: 340px;
+    padding-top: 28px;
+    overflow: hidden;
+    border-radius: var(--radius-20);
+    background: radial-gradient(120% 90% at 50% 0%, #dbeafe 0%, var(--color-accent-soft) 55%, #f8fafc 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
 
   .withPhone .browser {
@@ -37,8 +46,8 @@
 
   .phone {
     position: static;
-    width: 257px;
-    max-width: 80%;
+    width: 240px;
+    max-width: 72%;
   }
 
   .browser {

@@ -83,11 +83,11 @@ export function BentoCard({
         <H className={styles.title}>{title}</H>
         <p className={styles.desc}>{description}</p>
         <p className={styles.meta}>
-          <span>{metaLeft}</span>
-          <span aria-hidden="true">|</span>
-          <span className="sr-only">, </span>
-          <span>{metaRight}</span>
+          {metaLeft} <span className={styles.metaSep}>|</span> {metaRight}
         </p>
+        <span className={styles.more} aria-hidden="true">
+          자세히 보기 <span className={styles.moreArrow}>→</span>
+        </span>
       </div>
     </Link>
   )
