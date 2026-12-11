@@ -1,0 +1,107 @@
+/*
+ * Design tokens pulled from Figma (fileKey 9WDE83MyIa3cbYANq8FzrM)
+ * Sources: get_variable_defs on 14:2, page "01 Design System" (5:2), and actual usage
+ * in "02 Overview" and "03 Case Studies".
+ * Letter-spacing in Figma text styles is a percentage of font size; converted to em here.
+ */
+
+:root {
+  /* ---------- Color (Figma variables) ---------- */
+  --color-bg: #fafaf9;          /* page background */
+  --color-surface: #ffffff;     /* cards, browser frame, secondary button */
+  --color-text: #18181b;        /* body text, headings; also MobileFrame bezel, Tech points top rule */
+  --color-text-muted: #71717a;  /* descriptions, captions, labels */
+  --color-border: #e4e4e7;      /* 1px card borders, dividers */
+  --color-accent: #2563eb;      /* primary button, eyebrows, metric numbers, links */
+  --color-accent-soft: #eff6ff; /* accent tag bg, Bento CTA bar, RESULT card bg, mobile hero visual bg */
+  --color-success: #16a34a;     /* defined in Design System, not used on Overview/Case pages */
+  --color-placeholder: #f4f4f5; /* default (grey) tag bg */
+
+  /* ---------- Color (raw values used in dark blocks, not variables in Figma) ---------- */
+  --color-dark: #18181b;            /* Contact card + case CTA block background (same hex as --color-text) */
+  --color-dark-eyebrow: #93c5fd;    /* "CONTACT" eyebrow on dark */
+  --color-dark-muted: #a1a1aa;      /* body + labels on dark */
+  --color-dark-divider: #3f3f46;    /* row dividers inside Contact card */
+  --color-on-dark: #ffffff;
+  --color-on-dark-70: rgba(255, 255, 255, 0.7); /* #ffffffb3, case CTA sub text */
+
+  /* ---------- Typography: families ---------- */
+  --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-number: "Inter", var(--font-sans); /* MetricTile numbers (Metric/48) and Tech points numbers (28px) */
+
+  /* ---------- Typography: weights ---------- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* ---------- Typography: text styles (size / line-height / letter-spacing) ---------- */
+  /* Display/56  Bold   56 / 1.2  / -2.5% */
+  --text-display-56-size: 56px;  --text-display-56-lh: 1.2;  --text-display-56-ls: -0.025em;
+  /* Display/44  Bold   44 / 1.22 / -2%   (section titles desktop) */
+  --text-display-44-size: 44px;  --text-display-44-lh: 1.22; --text-display-44-ls: -0.02em;
+  /* Display/32  Bold   32 / 1.25 / -1.5% (L card title, case CTA title, mobile section titles) */
+  --text-display-32-size: 32px;  --text-display-32-lh: 1.25; --text-display-32-ls: -0.015em;
+  /* Mobile hero headline (no named style): Bold 34 / 1.25 / -1.5% */
+  --text-display-34-size: 34px;  --text-display-34-lh: 1.25; --text-display-34-ls: -0.015em;
+  /* Heading/24  Bold   24 / 1.4  / -1% */
+  --text-heading-24-size: 24px;  --text-heading-24-lh: 1.4;  --text-heading-24-ls: -0.01em;
+  /* Heading/20  Bold   20 / 1.4  / -0.5% */
+  --text-heading-20-size: 20px;  --text-heading-20-lh: 1.4;  --text-heading-20-ls: -0.005em;
+  /* Body/18     Regular 18 / 1.5 / -0.5% */
+  --text-body-18-size: 18px;     --text-body-18-lh: 1.5;     --text-body-18-ls: -0.005em;
+  /* Body/16 (Regular) and Body/16-Strong (Bold) 16 / 1.5 / -0.3% */
+  --text-body-16-size: 16px;     --text-body-16-lh: 1.5;     --text-body-16-ls: -0.003em;
+  /* Body/14     Regular 14 / 1.5 / -0.2% */
+  --text-body-14-size: 14px;     --text-body-14-lh: 1.5;     --text-body-14-ls: -0.002em;
+  /* Caption/13  Medium 13 / 1.45 / 0 */
+  --text-caption-13-size: 13px;  --text-caption-13-lh: 1.45; --text-caption-13-ls: 0;
+  /* Caption/12  Regular 12 / 1.45 / 0 */
+  --text-caption-12-size: 12px;  --text-caption-12-lh: 1.45; --text-caption-12-ls: 0;
+  /* Label/12    Bold 12 / 1.4 / +8%, uppercase (eyebrows) */
+  --text-label-12-size: 12px;    --text-label-12-lh: 1.4;    --text-label-12-ls: 0.08em;
+  /* Metric/48   Inter Bold 48 / 1.1 / -3% */
+  --text-metric-48-size: 48px;   --text-metric-48-lh: 1.1;   --text-metric-48-ls: -0.03em;
+  /* Tech points number: Inter Bold 28 / normal / 0 */
+  --text-number-28-size: 28px;
+
+  /* ---------- Spacing scale (Design System: 4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 | 96) ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  /* Off-scale values used in layouts */
+  --space-20: 20px;   /* mobile page gutter, case cover head gap */
+  --space-28: 28px;   /* hero text gap, trust card padding */
+  --space-40: 40px;   /* nav anchor gap, overview table padding */
+  --space-56: 56px;   /* hero row gap */
+  --space-80: 80px;   /* nav -> hero gap */
+  --space-120: 120px; /* section gap desktop, case page padding */
+
+  /* ---------- Layout ---------- */
+  --container-max: 1200px;     /* desktop content width (1440 frame - 2 x 120) */
+  --gutter-desktop: 120px;
+  --gutter-mobile: 20px;       /* 390 frame - 350 content */
+  --section-gap-desktop: 120px;
+  --section-gap-mobile: 72px;
+
+  /* ---------- Radius (Design System: 4 | 8 | 12 | 16 | full) ---------- */
+  --radius-4: 4px;
+  --radius-8: 8px;     /* buttons, URL field, deliverable box */
+  --radius-12: 12px;   /* BrowserFrame */
+  --radius-16: 16px;   /* cards */
+  --radius-20: 20px;   /* mobile hero visual, mobile contact card */
+  --radius-24: 24px;   /* contact card, case CTA block (desktop) */
+  --radius-full: 9999px;
+
+  /* ---------- Shadow ---------- */
+  /* Shadow/Card: (0,1) blur 3 #18181B0F + (0,12) blur 32 spread -8 #18181B14 */
+  --shadow-card: 0 12px 32px -8px rgba(24, 24, 27, 0.08), 0 1px 3px 0 rgba(24, 24, 27, 0.06);
+
+  /* ---------- Breakpoints (reference only, CSS vars cannot be used in media queries) ---------- */
+  /* mobile: < 768px (Figma 390) | tablet: 768px - 1023px (inferred) | desktop: >= 1024px (Figma 1440) */
+}
