@@ -1,0 +1,67 @@
+/* Placeholder layout for the case template (spec 3.1). Engineer B owns the final styles. */
+.cover {
+  padding-top: var(--space-80);
+}
+
+.coverHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  margin-bottom: var(--space-64);
+}
+
+.summary {
+  max-width: 860px;
+}
+
+.psr {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+}
+
+.screens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  margin-top: var(--section-head-gap);
+}
+
+.screenGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-40);
+}
+
+.tech {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-40);
+  margin-top: var(--section-head-gap);
+}
+
+.footnote {
+  margin-top: var(--space-48);
+}
+
+@media (max-width: 1023px) {
+  .psr,
+  .tech {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .cover {
+    padding-top: var(--space-48);
+  }
+
+  .coverHead {
+    margin-bottom: var(--space-40);
+  }
+
+  .screenGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+  }
+}
