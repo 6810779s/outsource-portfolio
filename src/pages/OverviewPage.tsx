@@ -185,6 +185,7 @@ export function OverviewPage() {
             />
           ))}
         </ul>
+        <InfoCard as="div" className={styles.designNotice} title={services.design.title} body={services.design.body} />
         <p className={cx('t-caption-13', 'c-muted', styles.serviceNote)}>{services.note}</p>
       </Section>
 

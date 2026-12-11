@@ -115,6 +115,10 @@
   gap: var(--space-16);
 }
 
+.designNotice {
+  margin-top: var(--space-16);
+}
+
 .serviceNote {
   margin-top: var(--space-16);
 }

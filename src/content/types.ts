@@ -226,6 +226,8 @@ export interface ServicesContent {
   header: SectionHeaderContent;
   promo: string;
   items: ServiceItem[];
+  /** Design scope notice under the service cards (user request 2026-12-11, not in Figma). */
+  design: { title: string; body: string };
   note: string;
 }
 

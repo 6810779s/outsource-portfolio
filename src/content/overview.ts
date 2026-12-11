@@ -14,11 +14,11 @@ import type { OverviewContent } from './types';
 
 export const overview: OverviewContent = {
   hero: {
-    tag: '프론트엔드 중심 풀스택 개발자',
+    tag: '기획부터 배포까지 전담하는 프리랜서 개발자',
     headlineLines: ['홈페이지부터', '관리자 페이지까지,', '한 사람이 끝까지', '만듭니다'],
     audience: '소상공인, 단체, 스타트업을 위한 홈페이지와 관리자 페이지',
     intro:
-      '화면과 서버를 함께 다루는 개발자 장은희입니다. 무엇을 만들지 같이 정리하고, PC, 모바일 화면과 직접 글, 사진을 바꿀 수 있는 관리자 페이지까지 만든 뒤, 오픈 후 수정도 맡습니다.',
+      '기획부터 디자인 시안, 개발, 배포까지 혼자 맡는 프리랜서 개발자 장은희입니다. 무엇을 만들지 같이 정리하고, PC, 모바일 화면과 직접 글, 사진을 바꿀 수 있는 관리자 페이지까지 만든 뒤, 오픈 후 수정도 맡습니다.',
     ctas: [
       { label: '프로젝트 상담하기', target: { type: 'section', id: 'contact' }, variant: 'primary', arrow: true },
       { label: '작업 사례 보기', target: { type: 'section', id: 'work' }, variant: 'secondary', arrow: false },
@@ -155,10 +155,10 @@ export const overview: OverviewContent = {
       },
       {
         number: '02',
-        title: '기획',
+        title: '기획, 디자인',
         description:
-          "페이지 구성과 기능 목록, 화면 흐름을 문서로 정리해 함께 확인합니다. 개발 중 '이게 아니었는데'를 줄이는 단계입니다.",
-        deliverable: '기능 목록 | 화면 흐름도',
+          "페이지 구성과 기능 목록, 화면 흐름을 정리하고 간단한 디자인 시안을 보여드립니다. 개발 중 '이게 아니었는데'를 줄이는 단계입니다.",
+        deliverable: '기능 목록 | 화면 흐름도 | 디자인 시안',
       },
       {
         number: '03',
@@ -250,6 +250,10 @@ export const overview: OverviewContent = {
         regularPriceText: '월 20만 원부터 | 요청 후 1~2일 내 반영',
       },
     ],
+    design: {
+      title: '디자인 시안도 함께 드립니다',
+      body: '따로 디자이너가 없어도 시작하실 수 있습니다. 참고하실 사이트를 바탕으로 깔끔한 기본 디자인 시안을 먼저 보여드리고, 확인을 받은 뒤 개발합니다. 다만 브랜딩이나 일러스트처럼 전문 디자인이 필요하거나 시안 스타일이 원하시는 방향과 맞지 않으면, 디자이너는 따로 구해 주셔야 합니다. 디자이너가 만든 시안(Figma 등)이 있으면 그대로 개발합니다.',
+    },
     note: '기간은 자료를 받은 날부터 계산합니다. 예약, 신청 접수나 업무용 웹앱 같은 맞춤 개발은 상담 후 견적을 드립니다.',
   },
 
