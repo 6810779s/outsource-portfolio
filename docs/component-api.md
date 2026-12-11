@@ -35,15 +35,15 @@ Header 아래 Hero 간격은 페이지가 잡습니다(데스크톱 80, 모바�
 | `Button` | `children`, `variant?: 'primary' \| 'secondary'`, `arrow?`, `fullWidth?: boolean \| 'mobile'`, 그리고 `to`(라우터 경로) **또는** `href`(+`external?`) | CTAButton 9:16. 항상 `<a>`. 높이 48 |
 | `Tag` | `children`, `variant?: 'default' \| 'accent'`, `as?: 'span' \| 'li' \| 'p'` | Tag 9:9. 점선 [확인 필요] 변형 없음 |
 | `TagList` | `items: string[]`, `firstAccent?`, `label?` (aria-label) | `<ul>` gap 8. 케이스 커버 태그는 `firstAccent` |
-| `Img` | `src`, `alt`, `width`, `height`, `priority?`, `className?`, `style?`, `sizes?` | lazy + async 기본. `priority`면 eager + fetchpriority high |
-| `BrowserFrame` | `url`, `src`, `alt`, `width`, `height`, `priority?`, `flat?`, `className?`, `style?` | 9:17. 폭은 부모 100%. 스크린 16:10, cover/top |
+| `Img` | `src`, `alt`, `width`, `height`, `priority?`, `className?`, `style?`, `sizes?` | lazy + async 기본. `priority`면 eager + fetchpriority high. JPG/PNG는 `<picture>`로 WebP(원본, 800w, 1600w) srcset을 내고 원본은 fallback. 이미지를 바꾸면 `npm run images` |
+| `BrowserFrame` | `url`, `src`, `alt`, `width`, `height`, `priority?`, `flat?`, `sizes?`, `className?`, `style?` | 9:17. 폭은 부모 100%. 스크린 16:10, cover/top |
 | `MobileFrame` | `src`, `alt`, `width?=559`, `height?=1173`, `displayWidth?` (기본 280), `priority?` | 9:27. PNG에 베젤 포함, CSS는 drop-shadow만. Hero 모바일 257 |
 | `Card` | `tone?: 'surface' \| 'soft'`, `shadow?`, `padding?: 0\|24\|28\|32\|40`, `gap?: 8\|12\|16\|20`, `radius?: 12\|16`, `as?` | 범용 카드 셸(Contact 같은 특수 블록 제외) |
 | `SectionHeading` | `eyebrow`, `title`, `description?`, `titleId?`, `level?='h2'`, `width?: 'full' \| 'narrow'(720)` | SectionHeader 9:70. `titleId`는 `Section`의 `${id}-title`과 맞추기 |
-| `BentoCard` | `to`, `image: ImageAsset`, `category`, `title`, `description`, `metaLeft`, `metaRight`, `size?: 'L' \| 'M' \| 'S'`, `mobileSize?: 'M' \| 'S'`, `fillImage?`, `level?` | ProjectCard 9:63. 카드 전체가 링크. L → 모바일 M, M → 모바일 S가 기본. 모바일 첫 두 카드(비영리, 기업)는 Figma가 M이므로 `mobileSize="M"`. 데스크톱 1, 2행의 M 카드는 `fillImage`(행 높이 671 채움) |
+| `BentoCard` | `to`, `image: ImageAsset`, `category`, `title`, `description`, `metaLeft`, `metaRight`, `size?: 'L' \| 'M' \| 'S'`, `mobileSize?: 'M' \| 'S'`, `fillImage?`, `level?`, `sizes?` | ProjectCard 9:63. 카드 전체가 링크. L → 모바일 M, M → 모바일 S가 기본. 모바일 첫 두 카드(비영리, 기업)는 Figma가 M이므로 `mobileSize="M"`. 데스크톱 1, 2행의 M 카드는 `fillImage`(행 높이 671 채움) |
 | `ProcessStep` | `number`, `title`, `description`, `deliverable` | 9:74. 라벨 `산출물` 고정 |
 | `ServiceCard` | `number`, `title`, `description`, `regularPrice`, `salePrice`, `duration`, `related` | content `ServiceItem`과 이름 동일(`regularPriceText`는 넘기지 않음) |
-| `MetricTile` | 숫자형: `value`, `unit` / 텍스트형: `textValue` / 공통: `label`, `note?`, `noteHref?` | 9:64. content `Metric`: `kind==='text'`면 `textValue={m.value}`. `noteTarget`이 external이면 `noteHref={url}` |
+| `MetricTile` | 숫자형: `value`, `unit` / 텍스트형: `textValue` / 공통: `label`, `note?`, `noteHref?`(새 탭), `noteTo?`(앱 안 링크) | 9:64. content `Metric`: `kind==='text'`면 `textValue={m.value}`. `noteTarget`이 external이면 `noteHref={url}` |
 | `StackCard` | `title`, `subtitle`, `items` | content `StackGroup`: `title=name`, `subtitle=nameKo` |
 | `InfoCard` | `title`, `body` | Trust List 카드 |
 | `CtaBar` | `text`, `cta: {label, to}` | Bento CTA. 모바일 세로 + 버튼 100% |
@@ -56,13 +56,14 @@ Header 아래 Hero 간격은 페이지가 잡습니다(데스크톱 80, 모바�
 | `BulletList` | `items: ReactNode[]` | `•` 불릿. content `kind:'list'`의 `groups`는 그룹마다 `heading`(굵게) + BulletList |
 | `PsrCard` | `kind: 'problem' \| 'solution' \| 'result'`, `title: ReactNode`, `body` | 2줄 제목은 `titleLines`를 `<br />`로 이어서 |
 | `TechPoint` | `number`, `title`, `body` | 위 2px 선 |
-| `KeyScreen` | `caption`, `browser?: {url, src, alt, width, height}`, `children?` | `<figure>`. content `kind:'image'`는 `children`에 `<Img>`, `kind:'text-card'`는 `children`에 `<TextCard>` |
+| `KeyScreen` | `caption`, `browser?: {url, src, alt, width, height}`, `sizes?`, `children?` | `<figure>`. content `kind:'image'`는 `children`에 `<Img>`, `kind:'text-card'`는 `children`에 `<TextCard>` |
 | `TextCard` | `eyebrow`, `title`, `body`, `tags?` | Case 05 Storybook 카드. KeyScreen 슬롯 높이를 채움 |
 | `CtaBlock` | `title`, `subtitle`, `ctaLabel?='비슷한 프로젝트 상담하기'`, `ctaTo?='/#contact'`, `titleId?` | 다크 블록. Footnote는 `<p className="t-caption-12 c-muted">` |
 
-## 아직 없는 것 (Engineer B 담당)
-- Overview Contact 카드(다크, 2단, 행 목록)와 Hero, Bento 그리드 배치, Services 프로모 배지와 노트, 케이스 Footnote는 섹션 전용이라 페이지 쪽에서 만듭니다(`Button`, `Tag`, `Card` 조합).
-- `src/pages/OverviewPage.tsx`, `CasePage.tsx`는 자리만 잡은 placeholder입니다. content 연결, 없는 slug 처리(NotFoundPage), 페이지별 제목 설정을 채워 주세요.
+## 페이지 (Engineer B)
+- `src/pages/OverviewPage.tsx`: Hero, Bento 그리드, Contact 카드 같은 섹션 전용 배치는 페이지 CSS(`OverviewPage.module.css`)에 있습니다.
+- `src/pages/CasePage.tsx`: 케이스 6개 공용 템플릿. 없는 slug는 NotFoundPage. `useDocumentTitle(title, description)`으로 제목과 설명을 바꿉니다.
+- `src/entry-server.tsx`: 빌드 때만 쓰는 정적 렌더 진입점(`scripts/prerender-meta.mjs`).
 
 ## 텍스트 유틸 클래스 (`src/styles/typography.css`)
 `t-display-56`, `t-display-hero`, `t-display-44`, `t-display-section`, `t-display-32`, `t-heading-24`, `t-heading-20`, `t-body-18`, `t-body-lead`, `t-body-16`, `t-body-16-strong`, `t-body-14`, `t-caption-13`, `t-caption-12`, `t-label-12`(대문자), `t-metric-48`(Inter), `t-number-28`(Inter), 색 `c-muted`, `c-accent`, 그리고 `sr-only`.
