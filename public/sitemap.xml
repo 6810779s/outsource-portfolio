@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Case URLs return 200 only if the build writes dist/cases/<slug>/index.html (docs/seo.md). Without that step GitHub Pages serves them through 404.html with a 404 status: remove them from this file in that case. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://6810779s.github.io/outsource-portfolio/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://6810779s.github.io/outsource-portfolio/cases/bfk-homepage-cms/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://6810779s.github.io/outsource-portfolio/cases/company-homepage-recruit/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://6810779s.github.io/outsource-portfolio/cases/coffee-farm-erp/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://6810779s.github.io/outsource-portfolio/cases/kodex-online-expo/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://6810779s.github.io/outsource-portfolio/cases/care-admin-console/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://6810779s.github.io/outsource-portfolio/cases/team-balancer/</loc><lastmod>2026-12-11</lastmod></url>
+</urlset>
