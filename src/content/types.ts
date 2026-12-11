@@ -230,7 +230,8 @@ export interface ServicesContent {
    */
   promo: { total: number; remaining: number };
   /** Shown next to the prices. */
-  vatNote: string;
+  /** Shown next to the promo tag while the sale is on. */
+  promoNote: string;
   items: ServiceItem[];
   /** Design scope notice under the service cards (user request 2026-12-11, not in Figma). */
   design: { title: string; body: string };

@@ -179,10 +179,11 @@ export const overview: OverviewContent = {
       title: '이런 작업을 맡습니다',
       description: '작은 랜딩 페이지부터 직원이 매일 쓰는 업무 화면까지 만듭니다.',
     },
-    // Open sale: first 5 projects (user decision 2026-12-11). Lower `remaining` by 1 for each
-    // signed project; at 0 the site shows regular prices only.
+    // Open sale: first 5 projects, ends 2027-03-31 (user decisions 2026-12-11). Lower `remaining` by 1
+    // for each signed project (site and Kmong share the 5 slots); set it to 0 after 2027-03-31.
+    // At 0 the site shows regular prices only.
     promo: { total: 5, remaining: 5 },
-    vatNote: '모든 가격은 부가세(VAT) 별도입니다.',
+    promoNote: '오픈 특가는 2027년 3월 31일까지이며, 선착순 5건이 차면 더 일찍 끝납니다.',
     items: [
       {
         number: '01',

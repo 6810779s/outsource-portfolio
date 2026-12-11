@@ -184,7 +184,7 @@ export function OverviewPage() {
                 오픈 특가 | 선착순 {services.promo.total}건 한정, 남은 자리 {services.promo.remaining}건
               </Tag>
             )}
-            <p className={cx('t-caption-13', 'c-muted')}>{services.vatNote}</p>
+            {promoOn && <p className={cx('t-caption-13', 'c-muted')}>{services.promoNote}</p>}
           </div>
         </div>
         <ul className={cx(styles.body, styles.services)}>
