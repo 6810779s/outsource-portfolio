@@ -64,6 +64,13 @@
 - 원본 크기 합계 4,521KB → WebP 1,359KB(-70%). 폰 PNG는 502KB → 29KB, 701KB → 45KB 등. Overview 첫 화면 이미지 전송량은 모바일(375, DPR 3) 약 270KB, 데스크톱(1440, DPR 1) 약 150KB. LCP 요소는 모바일 `case01-cover-mobile.webp`, 데스크톱 `case01-cover-desktop-800.webp`, CLS 0.00(Playwright 측정).
 - 모바일에서 숨는 Hero/Cover 브라우저 프레임은 eager라서 내려받긴 하므로, `sizes`에 `(max-width: 767px) 1px`를 넣어 가장 작은 800w만 받게 했습니다.
 
+## 빌드 시 정적 HTML(프리렌더)과 폰트 지연 로딩
+- `npm run build` = `tsc -b` → `vite build` → `vite build --ssr src/entry-server.tsx`(dist-ssr, 임시) → `scripts/prerender-meta.mjs`. 마지막 스크립트가 `/`와 케이스 6개를 `react-dom/server`로 렌더해 `dist/index.html`, `dist/work/<slug>/index.html`의 `#root` 안에 넣고, 케이스 파일은 title, description, canonical, OG, Twitter 태그를 케이스 값으로 바꿉니다. 브라우저는 `hydrateRoot`로 이어받습니다(`main.tsx`).
+- `#root`의 `data-path`가 현재 경로와 다르면(404.html 폴백으로 다른 경로에 온 경우) 마크업을 지우고 새로 렌더합니다. 그래서 hydration 불일치 경고가 나지 않습니다.
+- 웹폰트 CSS(@font-face 364개)는 `load` 이벤트 1초 뒤에 불러옵니다. 처음에는 대체 글꼴(맑은 고딕, Apple SD Gothic Neo)로 보이고 곧 Noto Sans KR로 바뀝니다. 폰트 교체로 생기는 CLS는 Playwright 측정 0.01 안팎입니다. 폰트를 먼저 받으면 Lighthouse 모바일 FCP가 4.8초로 잡혀 성능 점수가 68이었습니다.
+- Lighthouse 12 모바일(로컬 `vite preview`): `/` 성능 98, 접근성 100, 권장사항 100, SEO 100(FCP 1.5s, LCP 2.2s, CLS 0, TBT 40~50ms). `/work/kodex-online-expo/` 99, `/work/coffee-farm-erp/` 99, 나머지 카테고리 모두 100.
+- 케이스 Cover의 폰 이미지는 모바일 LCP라서 eager + `fetchpriority="high"`입니다.
+
 ## 대비 보정 (Figma와 다름)
 WCAG AA 4.5:1을 겨우 넘기는 만큼만, 색상(hue)은 그대로 두고 밝기만 바꿨습니다. 다른 색은 바꾸지 않았습니다.
 

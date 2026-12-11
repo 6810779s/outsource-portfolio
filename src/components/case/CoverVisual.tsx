@@ -51,6 +51,8 @@ export function CoverVisual({ browser, mobile, browserWidth, className }: CoverV
             alt={mobile.alt}
             width={mobile.width}
             height={mobile.height}
+            // the phone is the LCP image on mobile (browser frame hidden there)
+            priority
             className={styles.phoneFrame}
           />
         </div>

@@ -1,34 +1,22 @@
 /**
- * Post-build: write dist/work/<slug>/index.html for every case so GitHub Pages
- * serves case URLs with status 200 (not via 404.html), and link previews and
- * crawlers (no JavaScript) see the case title, description, canonical and OG tags.
+ * Post-build static pages (runs after `vite build` and `vite build --ssr src/entry-server.tsx`):
+ * 1. dist/index.html gets the Overview markup rendered at build time (fast first paint, no JS needed).
+ * 2. dist/work/<slug>/index.html is written for every case, with its rendered markup and with
+ *    <title>, meta description, canonical, og:type/url/title/description and
+ *    twitter:title/description replaced. GitHub Pages then serves case URLs with status 200
+ *    (not via 404.html), and link previews and crawlers (no JavaScript) see the case meta.
+ * Asset URLs are absolute (under /outsource-portfolio/), so the copies work in subfolders.
+ * `data-path` on #root tells main.tsx which path the markup belongs to (hydrate vs fresh render).
  *
- * Each file is dist/index.html with these replaced: <title>, meta description,
- * canonical, og:type/url/title/description, twitter:title/description.
- * The app shell and asset URLs (absolute, under /outsource-portfolio/) stay the same.
- *
- * Case data comes straight from src/content/cases.ts and site.ts (compiled with
- * Vite's esbuild transform, both files only use type imports).
- *
- * Run: node scripts/prerender-meta.mjs   (part of `npm run build`)
+ * Run: npm run build (this is its last step)
  */
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { transformWithEsbuild } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
-
-async function loadTs(tmp, name) {
-  const src = await readFile(join(root, 'src/content', `${name}.ts`), 'utf8')
-  const { code } = await transformWithEsbuild(src, `${name}.ts`, { loader: 'ts', format: 'esm' })
-  // cases.ts and site.ts import only types from './types', which esbuild drops.
-  const file = join(tmp, `${name}.mjs`)
-  await writeFile(file, code)
-  return import(pathToFileURL(file).href)
-}
+const ssrDir = join(root, 'dist-ssr')
 
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -44,14 +32,25 @@ function setMeta(html, attr, key, value) {
   return replaceOne(html, re, `$1${escapeAttr(value)}$2`, `meta ${attr}=${key}`)
 }
 
-const tmp = await mkdtemp(join(tmpdir(), 'prerender-'))
+const BASE = '/outsource-portfolio/'
+const ROOT_TAG = '<div id="root"></div>'
+
+function withMarkup(shell, path, markup) {
+  if (!shell.includes(ROOT_TAG)) throw new Error(`prerender-meta: ${ROOT_TAG} not found in dist/index.html`)
+  return shell.replace(ROOT_TAG, `<div id="root" data-path="${path}">${markup}</div>`)
+}
+
 try {
-  const [{ cases }, { caseCanonical }] = await Promise.all([loadTs(tmp, 'cases'), loadTs(tmp, 'site')])
+  const { render, cases, caseCanonical } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
   const shell = await readFile(join(dist, 'index.html'), 'utf8')
+
+  await writeFile(join(dist, 'index.html'), withMarkup(shell, BASE, render(BASE)))
+  console.log('prerender-meta: index.html')
 
   for (const c of cases) {
     const url = caseCanonical(c.slug)
-    let html = shell
+    const path = `${BASE}work/${c.slug}/`
+    let html = withMarkup(shell, path, render(path))
     html = replaceOne(html, /<title>[^<]*<\/title>/, `<title>${escapeText(c.seo.title)}</title>`, '<title>')
     html = setMeta(html, 'name', 'description', c.seo.description)
     html = replaceOne(html, /(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`, 'canonical')
@@ -68,5 +67,5 @@ try {
     console.log(`prerender-meta: work/${c.slug}/index.html`)
   }
 } finally {
-  await rm(tmp, { recursive: true, force: true })
+  await rm(ssrDir, { recursive: true, force: true })
 }

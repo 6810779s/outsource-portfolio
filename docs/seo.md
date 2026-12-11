@@ -81,7 +81,7 @@ Pattern: `<title>{case title} | EUN STUDIO</title>`, description = the Figma cov
 
 ### Done: static HTML per case (`scripts/prerender-meta.mjs`)
 
-`npm run build` runs `tsc -b && vite build && node scripts/prerender-meta.mjs`. The script reads `cases` and `caseCanonical()` from `src/content/` and writes `dist/work/<slug>/index.html` with the title, description, canonical, `og:type` (`article`), `og:url`, `og:title`, `og:description`, `twitter:title` and `twitter:description` of that case. Routes are `/work/<slug>/` (trailing slash, `casePath()` in `src/lib/target.ts`), the same URLs as the canonical and `public/sitemap.xml`. The `404.html` redirect only runs for paths that have no file, so it never touches these six URLs; `/work/<slug>` without the slash is redirected by GitHub Pages to the folder. The background below is kept for reference.
+`npm run build` runs `tsc -b && vite build && vite build --ssr src/entry-server.tsx … && node scripts/prerender-meta.mjs`. The script renders `/` and every case to static markup (hydrated in the browser), reads `cases` and `caseCanonical()` from `src/content/` through the SSR bundle, and writes `dist/work/<slug>/index.html` with the title, description, canonical, `og:type` (`article`), `og:url`, `og:title`, `og:description`, `twitter:title` and `twitter:description` of that case. Routes are `/work/<slug>/` (trailing slash, `casePath()` in `src/lib/target.ts`), the same URLs as the canonical and `public/sitemap.xml`. The `404.html` redirect only runs for paths that have no file, so it never touches these six URLs; `/work/<slug>` without the slash is redirected by GitHub Pages to the folder. The background below is kept for reference.
 
 ### Background: why a static HTML file per case
 
