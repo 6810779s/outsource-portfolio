@@ -25,10 +25,16 @@ export function ProcessStep({ number, title, description, deliverable, as: El = 
         {title}
       </h3>
       <p className={cx('t-body-14', 'c-muted', styles.desc)}>{description}</p>
-      <dl className={styles.deliverable}>
-        <dt className={cx('t-caption-12', 'c-muted')}>산출물</dt>
-        <dd className="t-caption-13">{deliverable}</dd>
-      </dl>
+      <div className={styles.deliverable}>
+        <p className={cx('t-caption-12', 'c-muted', styles.delivLabel)}>산출물</p>
+        <ul className={styles.chips}>
+          {deliverable.split(/\s*\|\s*/).map((d) => (
+            <li key={d} className={cx('t-caption-13', styles.chip)}>
+              {d}
+            </li>
+          ))}
+        </ul>
+      </div>
     </El>
   )
 }

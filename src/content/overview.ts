@@ -143,7 +143,7 @@ export const overview: OverviewContent = {
         number: '01',
         title: '상담',
         description: '만들고 싶은 것, 예산, 오픈 날짜를 듣고 꼭 필요한 기능부터 범위를 정합니다.',
-        deliverable: '범위 정리표, 견적서',
+        deliverable: '범위 정리표 | 견적서',
       },
       {
         number: '02',
@@ -168,7 +168,7 @@ export const overview: OverviewContent = {
         number: '05',
         title: '오픈, 유지보수',
         description: '사이트를 공개하고, 관리자 페이지 사용법을 안내합니다. 오픈 후 생기는 오류와 변경 요청도 맡습니다.',
-        deliverable: '사용 안내 | 오픈 후 수정 지원 (무상 기간 1개월)',
+        deliverable: '사용 안내 | 오픈 후 수정 지원 | 무상 기간 1개월',
       },
     ],
   },
@@ -191,7 +191,6 @@ export const overview: OverviewContent = {
         regularPrice: '30만 원',
         salePrice: '20만 원부터',
         duration: '| 약 3일',
-        related: '관련 사례: 비영리 단체',
         regularPriceText: '30만 원부터 | 약 3일',
       },
       {
@@ -201,7 +200,7 @@ export const overview: OverviewContent = {
         regularPrice: '80만 원',
         salePrice: '50만 원부터',
         duration: '| 약 1주',
-        related: '관련 사례: 비영리 단체, 기업 홈페이지',
+        related: '관련 사례: 기업 홈페이지',
         regularPriceText: '80만 원부터 | 약 1주',
       },
       {
@@ -211,7 +210,7 @@ export const overview: OverviewContent = {
         regularPrice: '100만 원',
         salePrice: '70만 원부터',
         duration: '| 약 1주',
-        related: '관련 사례: 비영리 단체, 기업 홈페이지, 돌봄 콘솔',
+        related: '관련 사례: 기업 홈페이지, 돌봄 콘솔',
         regularPriceText: '100만 원부터 | 약 1주',
       },
       {
@@ -231,7 +230,7 @@ export const overview: OverviewContent = {
         regularPrice: '20만 원',
         salePrice: '10만 원부터',
         duration: '| 약 2일',
-        related: '관련 사례: 비영리 단체 리팩터링, 기업 홈페이지',
+        related: '관련 사례: 기업 홈페이지',
         regularPriceText: '20만 원부터 | 약 2일',
       },
       {
@@ -241,7 +240,6 @@ export const overview: OverviewContent = {
         regularPrice: '월 20만 원',
         salePrice: '월 10만 원부터',
         duration: '| 요청 후 1~2일 내 반영',
-        related: '관련 사례: 비영리 단체 (오픈 후 2년 이상 운영 지원)',
         regularPriceText: '월 20만 원부터 | 요청 후 1~2일 내 반영',
       },
     ],

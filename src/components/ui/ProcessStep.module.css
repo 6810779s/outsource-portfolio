@@ -25,7 +25,6 @@
   align-self: flex-start;
   width: 40px;
   height: 40px;
-  margin-bottom: var(--space-4);
   border-radius: 50%;
   background: var(--color-accent-soft);
   color: var(--color-accent);
@@ -35,6 +34,17 @@
   line-height: 1;
 }
 
+/* Desktop: arrow-like connector from each card to the next */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 43px;
+  right: -17px;
+  width: 16px;
+  height: 2px;
+  background: #bfdbfe;
+}
+
 .desc {
   flex: 1 1 auto;
 }
@@ -42,18 +52,35 @@
 .deliverable {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: var(--radius-8);
-  background: var(--color-bg);
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
 }
 
-.deliverable dd {
+.delivLabel {
   margin: 0;
 }
 
-/* Mobile: vertical timeline instead of stacked cards */
-@media (max-width: 767px) {
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: var(--fw-medium, 500);
+  line-height: 1.4;
+}
+
+/* Tablet and phone: vertical timeline instead of cards */
+@media (max-width: 1199px) {
   .step {
     gap: 6px;
     padding: 0 0 28px 56px;
@@ -64,6 +91,10 @@
 
   .step:hover {
     box-shadow: none;
+  }
+
+  .step:not(:last-child)::after {
+    display: none;
   }
 
   .num {
@@ -104,11 +135,10 @@
   .deliverable {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 8px;
+    align-items: center;
+    gap: 6px 8px;
     margin-top: 6px;
-    padding: 8px 12px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    padding-top: 0;
+    border-top: 0;
   }
 }

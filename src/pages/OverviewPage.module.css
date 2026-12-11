@@ -126,10 +126,18 @@
 }
 
 /* ---------- Process ---------- */
+/* Desktop: 5 equal cards on a subgrid so number, title, text and deliverables line up across steps. */
 .process {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-16);
+}
+
+.process > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-12);
 }
 
 /* ---------- Services ---------- */
@@ -349,6 +357,19 @@
 }
 
 /* ---------- Tablet (768-1023, inferred) ---------- */
+/* Below 1200px the 5 columns get too narrow: vertical timeline instead (see ProcessStep) */
+@media (max-width: 1199px) {
+  .process {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .process > li {
+    display: flex;
+    grid-row: auto;
+  }
+}
+
 @media (max-width: 1023px) {
   .heroRow {
     flex-direction: column;
@@ -377,11 +398,11 @@
     grid-column: auto;
   }
 
-  .process,
   .services,
   .three {
     grid-template-columns: repeat(2, 1fr);
   }
+
 
   .contact {
     grid-template-columns: minmax(0, 1fr);
@@ -490,15 +511,10 @@
     order: var(--m-order);
   }
 
-  .process,
   .services,
   .three {
     grid-template-columns: 1fr;
     gap: var(--space-12);
-  }
-
-  .process {
-    gap: 0;
   }
 
   .designNotice {

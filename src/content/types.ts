@@ -213,7 +213,7 @@ export interface ServiceItem {
   salePrice: string;
   /** Includes the leading "| " exactly as Figma shows. */
   duration: string;
-  related: string;
+  related?: string;
   /**
    * Hidden Figma variant for after the open sale ends ("Price / 정상가").
    * Stored only. Do not render.

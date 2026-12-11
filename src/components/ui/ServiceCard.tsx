@@ -13,7 +13,7 @@ export interface ServiceCardProps {
   /** Duration text verbatim incl. leading `| `, e.g. `| 약 3일`. */
   duration: string
   /** Related cases line verbatim, e.g. `관련 사례: 비영리 단체`. */
-  related: string
+  related?: string
   as?: 'li' | 'div'
   className?: string
 }
@@ -53,7 +53,7 @@ export function ServiceCard({
           {duration.replace(/^\|\s*/, '')}
         </span>
       </p>
-      <p className={cx('t-caption-13', 'c-muted', styles.related)}>{related}</p>
+      {related ? <p className={cx('t-caption-13', 'c-muted', styles.related)}>{related}</p> : <span aria-hidden="true" />}
     </El>
   )
 }

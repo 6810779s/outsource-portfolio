@@ -27,7 +27,7 @@ export function ComponentsPage() {
         <ProcessStep number="01" title="상담" description="만들고 싶은 것, 예산, 오픈 날짜를 듣고 꼭 필요한 기능부터 범위를 정합니다." deliverable="범위 정리표, 견적서" />
       </ol>
       <ul style={grid}>
-        <ServiceCard number="01" title="랜딩 페이지" description="서비스나 이벤트를 소개하는 한 페이지, PC와 모바일 대응" regularPrice="30만 원" salePrice="20만 원부터" duration="| 약 3일" related="관련 사례: 비영리 단체" />
+        <ServiceCard number="01" title="랜딩 페이지" description="서비스나 이벤트를 소개하는 한 페이지, PC와 모바일 대응" regularPrice="30만 원" salePrice="20만 원부터" duration="| 약 3일" related="관련 사례: 기업 홈페이지" />
         <StackCard title="Front" subtitle="화면" items={['React', 'Next.js', 'TypeScript']} />
         <MetricTile textValue="운영 중" label="지금도 라이브로 운영되는 사이트" note="biblesforkorea.org" noteHref="https://www.biblesforkorea.org" />
         <MetricTile value="1" unit="인 전담" label="기획 협의부터 화면, 서버, 관리자 페이지까지" note="기업 홈페이지 v1, v2" />
