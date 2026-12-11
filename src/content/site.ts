@@ -15,7 +15,7 @@ export const site: SiteContent = {
   },
   contact: {
     // Brief rule 5. The Figma contact card shows another address; never use it.
-    email: '6810779s@naver.com',
+    email: 'eunstudio.help@gmail.com',
     mailSubject: '[외주 문의] ',
     githubUrl: 'https://github.com/6810779s',
     githubDisplay: 'github.com/6810779s',

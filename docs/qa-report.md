@@ -7,9 +7,9 @@
 ## Pre-push safety sweep
 `git grep -niE` over every commit (`git rev-list --all`), plus commit messages and file names, for the brief's forbidden words, `gmail`, `.env`, `token`, `secret`, `password` and key patterns (`ghp_`, `AKIA`, `AIza`, `-----BEGIN`, `sk-`).
 - Forbidden words: none.
-- `gmail`: only in `docs/design-spec.md`, as a note that the Figma address is not used. No address is written anywhere.
+- `gmail`: the only address is the contact address below.
 - `token`/`.env`/`secret`/`password`: only design tokens, `import.meta.env.BASE_URL`, `.gitignore` entries and the workflow's `id-token: write`. No secrets and no `.env` or `.pem` files are tracked.
-- The only email address in the repo and in commit metadata is `6810779s@naver.com`.
+- The only email address in the site content is the contact address `eunstudio.help@gmail.com` (set by the user on 2026-12-11).
 
 ## Routes (Playwright, chromium, 1440 x 900)
 | URL | HTTP | Result |
@@ -44,7 +44,7 @@ The Overview hero, metrics, work bento, stack, trust and contact sections, and t
 
 These differences are intended or already recorded:
 - The brand reads `EUN STUDIO` instead of `장은희`, in the header and footer (brief).
-- The Contact email is `6810779s@naver.com`. In Figma the value is hidden or different (brief rule 5).
+- The Contact email is `eunstudio.help@gmail.com`, the inquiry address set by the user.
 - The Case 01 `[확인 필요]` dashed tag and the dashed `Need Check` boxes over the Case 02 and 05 images are not shown (spec section 6). The company name in the Case 02 image is blurred in the asset.
 - The case pages have the site header and footer, and Case 04 to 06 styles are unified with Case 01 to 03 (decisions.md).
 

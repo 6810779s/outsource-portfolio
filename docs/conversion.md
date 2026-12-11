@@ -1,6 +1,6 @@
 # Conversion review
 
-Goal: someone who lands on the site contacts 장은희 about a web project. The only contact channel on the site is email (`6810779s@naver.com`), with GitHub as a proof link. Kmong is hidden until its URL is known.
+Goal: someone who lands on the site contacts 장은희 about a web project. The only contact channel on the site is email (`eunstudio.help@gmail.com`), with GitHub as a proof link. Kmong is hidden until its URL is known.
 
 Labels below are verbatim Figma text. "Recommendation" marks anything Figma does not define.
 
@@ -38,9 +38,9 @@ Recommendation, low effort: the case CTA button could open mail directly with th
 
 ## 2. Contact path
 
-- Email: `6810779s@naver.com` (brief rule 5; the Figma card shows another address, which is not used anywhere).
+- Email: `eunstudio.help@gmail.com` (the inquiry address set by the user on 2026-12-11).
 - mailto with prefilled subject:
-  `mailto:6810779s@naver.com?subject=%5B%EC%99%B8%EC%A3%BC%20%EB%AC%B8%EC%9D%98%5D%20`
+  `mailto:eunstudio.help@gmail.com?subject=%5B%EC%99%B8%EC%A3%BC%20%EB%AC%B8%EC%9D%98%5D%20`
   = subject `[외주 문의] ` with the trailing space, so the sender types the project after it. Build it with `mailtoHref(site.contact.email, site.contact.mailSubject)` from `src/content/site.ts`; do not hand-write the encoded string.
 - No body template: Figma has no wording for one, and the Contact body copy already tells people what to send (`만들고 싶은 것을 한두 줄로`).
 - GitHub: `https://github.com/6810779s`, `target="_blank" rel="noopener noreferrer"`.
@@ -59,7 +59,7 @@ Implementation notes for Engineer A
 | `https://www.biblesforkorea.org` | Case 01 live link, Trust metric 2 note | 200 |
 | `https://naejeon-team-balancer.vercel.app` | Case 06 live link | 200 |
 | `https://github.com/6810779s` | Contact row | 200 |
-| `mailto:6810779s@naver.com?subject=…` | Contact button, email row | format checked; encoded subject decodes to `[외주 문의] ` |
+| `mailto:eunstudio.help@gmail.com?subject=…` | Contact button, email row | format checked; encoded subject decodes to `[외주 문의] ` |
 | `#work`, `#process`, `#services`, `#stack`, `#trust`, `#contact` | Nav, hero, bento CTA, case CTA | Section ids must exist in the Overview page (spec 1, "권장 앵커 id"). Verify in QA. |
 | `work/<slug>/` x 6 | Work cards | Routes must exist; see `docs/seo.md` 2 about serving them with status 200. |
 | `https://6810779s.github.io/outsource-portfolio/` | canonical, OG | 404 today (not deployed yet). Recheck after the first deploy. |

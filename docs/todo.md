@@ -46,5 +46,5 @@ These are visible Figma text (source 1), so they are on the site. Older notes ma
 
 - Footer is `© 2026 EUN STUDIO` (lead). Figma: `© 2026 장은희 | 프론트엔드 중심 풀스택 개발자`.
 - Header brand `EUN STUDIO` replaces Figma `장은희`.
-- Contact email `6810779s@naver.com` replaces the Figma address.
+- Contact email is `eunstudio.help@gmail.com` (set by the user on 2026-12-11).
 - No `2026년 12월 기준` next to prices (not in Figma Overview).

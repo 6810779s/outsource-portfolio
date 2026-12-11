@@ -58,7 +58,7 @@ Notes
   "alternateName": "Ryn",
   "jobTitle": "프론트엔드 중심 풀스택 개발자",
   "url": "https://6810779s.github.io/outsource-portfolio/",
-  "email": "mailto:6810779s@naver.com",
+  "email": "mailto:eunstudio.help@gmail.com",
   "sameAs": ["https://github.com/6810779s"]
 }
 </script>

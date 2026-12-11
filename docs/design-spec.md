@@ -17,7 +17,7 @@ Figma fileKey `9WDE83MyIa3cbYANq8FzrM`에서 읽어 정리한 구현 스펙입�
 - `<title>`, OG site_name, favicon 글자도 EUN STUDIO.
 
 ### 0.2 연락처 (브리프 우선)
-- Figma Contact 이메일 값은 다른 주소(gmail 계정, 공개 금지)이지만, 브리프 규칙 5가 `6810779s@naver.com`으로 정했습니다. **사이트에는 `6810779s@naver.com`** 을 씁니다(차이점, 리드 확인 대상).
+- Contact 이메일은 사용자가 정한 문의 전용 주소 **`eunstudio.help@gmail.com`** 을 씁니다(2026-12-11 사용자 지정).
 - GitHub: 표시 `github.com/6810779s`, 링크 `https://github.com/6810779s`.
 - 크몽 행은 Figma에서 숨김 + URL 미정 → 화면에서 숨기고 콘텐츠 파일에 `TODO:`.
 
@@ -197,9 +197,9 @@ SectionHeader: `Track Record` / `확인할 수 있는 기록` / `회사와 외�
   - eyebrow Label/12 #93C5FD: `CONTACT`
   - 제목 Display/44 흰색(모바일 Display/32): `어떤 사이트가 필요하신지, 편하게 말씀해 주세요` (데스크톱은 `어떤 사이트가 필요하신지,` / `편하게 말씀해 주세요` 2줄)
   - 본문 Body/18 #A1A1AA(모바일 Body/16): `아직 정리가 안 되어 있어도 괜찮습니다. 만들고 싶은 것을 한두 줄로 보내 주시면, 필요한 기능과 일정을 같이 정리해 드립니다.`
-  - 버튼 Primary + 화살표 `상담 요청하기 →` (데스크톱은 Left 맨 아래, **모바일은 카드 맨 아래 Right 다음, 폭 100%**). 링크 제안: `mailto:6810779s@naver.com`
+  - 버튼 Primary + 화살표 `상담 요청하기 →` (데스크톱은 Left 맨 아래, **모바일은 카드 맨 아래 Right 다음, 폭 100%**). 링크 제안: `mailto:eunstudio.help@gmail.com`
 - Right: 행 3개, 각 행 padding 18 0(모바일 16 0), 아래 1px #3F3F46, gap 6. 라벨 Caption/13 Medium #A1A1AA, 값 Body/16-Strong.
-  - `이메일` / 값 흰색. Figma 다른 주소(gmail 계정, 공개 금지) → **사이트는 `6810779s@naver.com`**(0.2). `mailto:` 링크.
+  - `이메일` / 값 흰색. **사이트는 `eunstudio.help@gmail.com`**(0.2, 사용자 지정). `mailto:` 링크.
   - `GitHub` / 흰색 `github.com/6810779s` → https://github.com/6810779s (새 탭)
   - `응답 시간` / 값 `09:00 ~ 20:00` (색이 --color-text-muted #71717A로 다른 행보다 어둡게 지정돼 있음, Figma 그대로)
   - 숨김 행 `크몽`(14:900, 16:493): 표시 금지.
@@ -553,7 +553,7 @@ Figma 케이스 프레임에는 Nav와 Footer가 **없습니다**(프레임이 C
 ## 5. 인터랙션
 
 - Figma에 프로토타입 연결이 **없습니다**(get_interaction_context 결과 0건). hover, focus, active 변형도 없습니다. 아래는 모두 제안입니다.
-- 링크 목표(제안): Nav 앵커 `#work` `#process` `#services` `#contact`, Hero CTA `#contact` / `#work`, Work 카드 전체 → 각 케이스 페이지, Bento CTA `#contact`, Contact 버튼 `mailto:6810779s@naver.com`, GitHub `https://github.com/6810779s`(새 탭), Case 06 라이브 링크 `https://naejeon-team-balancer.vercel.app`(새 탭). 케이스 CTA `비슷한 프로젝트 상담하기 →` → Overview `#contact`.
+- 링크 목표(제안): Nav 앵커 `#work` `#process` `#services` `#contact`, Hero CTA `#contact` / `#work`, Work 카드 전체 → 각 케이스 페이지, Bento CTA `#contact`, Contact 버튼 `mailto:eunstudio.help@gmail.com`, GitHub `https://github.com/6810779s`(새 탭), Case 06 라이브 링크 `https://naejeon-team-balancer.vercel.app`(새 탭). 케이스 CTA `비슷한 프로젝트 상담하기 →` → Overview `#contact`.
 - 상태(제안, 최소): 버튼 hover 시 배경 약간 어둡게(Primary는 accent 10% 어둡게, Secondary는 bg --color-placeholder), 카드 hover 시 그림자 약간 강하게 + `translateY(-2px)`, 모든 링크와 버튼에 `:focus-visible` 2px accent 외곽선. `prefers-reduced-motion`이면 이동 효과 끔.
 - 스크롤: 앵커 이동은 `scroll-behavior: smooth`, 고정 Nav가 있다면 `scroll-margin-top`으로 보정. Figma Nav는 고정 여부가 정의되지 않았습니다(제안: 고정하지 않음).
 
@@ -580,7 +580,7 @@ Figma 케이스 프레임에는 Nav와 Footer가 **없습니다**(프레임이 C
 
 **Figma와 브리프가 다른 곳**
 - 로고 텍스트 `장은희 Web Developer` → `EUN STUDIO`
-- Contact 이메일 다른 주소(gmail 계정, 공개 금지) → `6810779s@naver.com`
+- Contact 이메일 → `eunstudio.help@gmail.com` (사용자 지정 문의 주소)
 - Footer `© 2026 장은희 | 프론트엔드 중심 풀스택 개발자`: 브랜드 문구로 바꿀지 리드 판단(Figma 원문 유지 권장)
 - 브리프가 말한 가격 옆 `2026년 12월 기준` 문구는 Figma Overview에 **없습니다**. 넣지 않습니다.
 
