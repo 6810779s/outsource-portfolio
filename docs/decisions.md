@@ -1,0 +1,44 @@
+# 기술 결정 기록 (Engineer A)
+
+## 스택
+- **Vite 6 + React 19 + TypeScript 5.9**, 린트는 **ESLint 9**(typescript-eslint, react-hooks, react-refresh).
+  - 처음에는 최신 create-vite 템플릿(Vite 8, TypeScript 7, oxlint, react-router 8)을 썼지만, 로컬 Node가 **20.12.1**이라 Vite 8(rolldown)과 oxlint의 네이티브 바인딩이 설치되지 않았고 react-router 8은 Node 22.22+를 요구했습니다. 그래서 Node 20.0+에서 도는 버전으로 맞췄습니다. typescript-eslint가 TS 6.1 미만만 지원해서 TS는 5.9입니다.
+  - `package.json`의 `engines.node`는 `>=20.0.0`. CI(GitHub Actions)는 Node 20 또는 22 어느 쪽이든 됩니다.
+
+## 스타일링: CSS Modules + CSS 변수
+- Figma 구조가 "토큰 + 고정 수치 카드 몇 종류"라서 `docs/tokens.css`를 그대로 `src/styles/tokens.css`로 옮기고, 컴포넌트마다 `*.module.css`에서 변수만 참조합니다. 토큰 이름이 Figma 스타일 이름과 1:1이라 스펙과 대조하기 쉽습니다.
+- Tailwind를 쓰지 않은 이유: 대부분의 값이 Figma 고정 px(671 행 높이, 592 카드 등)라 임의 값 클래스가 많아지고, 토큰을 Tailwind 테마로 다시 옮기는 이중 관리가 생깁니다. 런타임 비용 0, 추가 의존성 없음.
+- 텍스트 스타일은 전역 유틸 클래스(`src/styles/typography.css`, `t-heading-20` 등). 반응형인 것은 `t-display-hero`(56/44/34), `t-display-section`(44/38/32), `t-body-lead`(18/16)이고 값은 `base.css`의 `:root` 별칭이 미디어쿼리로 바뀝니다.
+- 브레이크포인트: mobile `< 768`, tablet `768-1023`(추정), desktop `>= 1024`. 헤더 앵커 메뉴만 `>= 900`에서 보입니다(아래).
+
+## 라우터: BrowserRouter + 404.html 폴백
+- `react-router` 7, `<BrowserRouter basename="/outsource-portfolio">`. 라우트: `/`(Overview), `/work/:slug`(케이스 상세), 그 외 NotFound. 개발 모드에서만 `/dev/components`(컴포넌트 확인 페이지).
+- HashRouter를 쓰지 않은 이유: Overview는 `#work`, `#contact` 같은 **섹션 앵커**가 핵심 내비게이션입니다. HashRouter는 URL 해시를 라우팅에 쓰므로 앵커와 충돌하고(`/#/work/x#contact` 같은 형태), 공유 URL도 지저분해집니다.
+- GitHub Pages 딥링크는 `public/404.html`(spa-github-pages 방식, 첫 경로 조각 `outsource-portfolio` 유지)이 `/?/work/x`로 보내고, `index.html`의 인라인 스크립트가 원래 경로로 되돌립니다. 케이스 URL을 직접 열면 GitHub Pages가 한 번 404 상태로 응답한다는 한계가 있습니다(검색 노출에는 sitemap과 Overview 링크로 충분하다고 판단).
+- 앵커는 어느 페이지에서나 `/#id`로 링크합니다. `ScrollToTop`이 해시가 있으면 해당 요소로, 없으면 맨 위로 스크롤합니다.
+
+## 에셋 경로
+- `public/assets/` 이미지는 `asset('file.jpg')`(`src/lib/asset.ts`, `import.meta.env.BASE_URL` 기반)로 URL을 만듭니다. `<Img>`/`BrowserFrame`/`MobileFrame`에 파일 이름만 넘기면 됩니다.
+- Vite 빌드 산출물은 `dist/static/`(`build.assetsDir`)에 두어 손으로 넣은 `dist/assets/` 이미지와 섞이지 않게 했습니다.
+
+## 폰트
+- 셀프 호스팅(@fontsource), `font-display: swap`. Noto Sans KR 400/500/700(한글 unicode-range 조각 + latin만), Inter 700 latin만.
+- `scripts/build-fonts.mjs`가 fontsource CSS에서 cyrillic, vietnamese, latin-ext와 woff(구형) 항목을 빼고 `src/styles/fonts.css`를 만듭니다. 패키지를 업데이트하면 `node scripts/build-fonts.mjs`로 다시 생성.
+- `fonts.css`는 `main.tsx`에서 **동적 import**해 별도 CSS 청크로 나갑니다(364개 @font-face라 약 75KB gzip). 렌더를 막지 않고, 실제 쓰인 글자 조각의 woff2만 브라우저가 받습니다.
+
+## 헤더
+- 고정(sticky)하지 않음(Figma 미정의, 스펙 제안).
+- 앵커 4개는 900px 이상에서만 보입니다. 768-899px에서는 브랜드 + 앵커 + 버튼이 한 줄에 들어가지 않아 모바일 헤더(앵커 없음)를 씁니다. 햄버거 메뉴는 Figma에 없어 만들지 않았습니다.
+- 브랜드는 `EUN STUDIO` + `Web Developer`(브리프). 모바일은 2줄, CTA 라벨 `문의`.
+
+## 푸터
+- `© 2026 EUN STUDIO | 프론트엔드 중심 풀스택 개발자`. 리드 결정으로 이름만 브랜드로 바꾸고 뒤 문구는 Figma 그대로 두었습니다.
+
+## Figma에 없어서 추가한 것
+- 건너뛰기 링크 `본문으로 건너뛰기`, 404 페이지 문구 `페이지를 찾을 수 없습니다` / `처음으로`.
+- hover, focus 상태(스펙 5절 제안값): Primary hover #1D4ED8, 카드 hover translateY(-2px), focus-visible 2px accent 외곽선. `prefers-reduced-motion`이면 이동 효과와 smooth scroll을 끕니다.
+
+## 확인이 필요한 접근성 이슈 (Figma 색 그대로 둠)
+- Tag Default: 글자 #71717A, 배경 #F4F4F5, 대비 약 4.4:1(13px 기준 4.5 미달).
+- Contact `응답 시간` 값: #71717A, 배경 #18181B, 대비 약 3.6:1.
+- Lighthouse 접근성 점수에 걸릴 수 있습니다. 글자색을 #6B6B73 정도로 아주 조금 어둡게 할지 리드 판단이 필요합니다.
