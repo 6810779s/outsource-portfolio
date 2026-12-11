@@ -1,0 +1,47 @@
+.visual {
+  position: relative;
+  width: 100%;
+}
+
+.withPhone {
+  aspect-ratio: 1200 / 805;
+}
+
+.browser {
+  position: relative;
+  z-index: 0;
+}
+
+.phone {
+  position: absolute;
+  z-index: 1;
+  left: calc(920 / 1200 * 100%);
+  top: calc(218 / 805 * 100%);
+  width: calc(280 / 1200 * 100%);
+}
+
+.phoneFrame {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .withPhone {
+    aspect-ratio: auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .withPhone .browser {
+    display: none;
+  }
+
+  .phone {
+    position: static;
+    width: 257px;
+    max-width: 80%;
+  }
+
+  .browser {
+    width: 100% !important;
+  }
+}

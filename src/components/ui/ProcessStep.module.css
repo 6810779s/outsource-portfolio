@@ -1,0 +1,27 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16);
+}
+
+.desc {
+  flex: 1 1 auto;
+}
+
+.deliverable {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: 8px 12px;
+  border-radius: var(--radius-8);
+  background: var(--color-bg);
+}
+
+.deliverable dd {
+  margin: 0;
+}

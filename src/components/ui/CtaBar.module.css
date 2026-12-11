@@ -1,0 +1,18 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: 28px 32px;
+  border-radius: var(--radius-16);
+  background: var(--color-accent-soft);
+}
+
+@media (max-width: 767px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+    padding: 24px;
+  }
+}

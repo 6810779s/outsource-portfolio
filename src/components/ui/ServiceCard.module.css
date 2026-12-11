@@ -1,0 +1,32 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16);
+}
+
+.desc {
+  flex: 1 1 auto;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.related {
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 24px;
+  }
+}
