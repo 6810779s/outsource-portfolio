@@ -11,7 +11,7 @@
  */
 
 /** Overview section anchors (spec 1, "권장 앵커 id"). */
-export type SectionId = 'work' | 'process' | 'services' | 'stack' | 'trust' | 'contact';
+export type SectionId = 'work' | 'process' | 'services' | 'stack' | 'contact';
 
 export type CaseSlug =
   | 'bfk-homepage-cms'
@@ -184,10 +184,18 @@ export interface WorkCard {
   mobileOrder: number;
 }
 
+export interface OtherExperienceItem {
+  /** Small tag, e.g. 회사, 비공개. */
+  label: string;
+  title: string;
+  body: string;
+}
+
 export interface WorkContent {
   header: SectionHeaderContent;
   cards: WorkCard[];
-  privateNote: string;
+  /** Compact list under the bento: other career work and private projects (replaces the Trust section, 2026-12-11). */
+  otherExperience: { title: string; items: OtherExperienceItem[] };
   cta: { text: string; button: CtaButton };
 }
 
@@ -249,17 +257,6 @@ export interface StackContent {
   groups: StackGroup[];
 }
 
-export interface TrustCard {
-  title: string;
-  body: string;
-}
-
-export interface TrustContent {
-  header: SectionHeaderContent;
-  metrics: Metric[];
-  cards: TrustCard[];
-}
-
 export interface ContactRow {
   label: string;
   value: string;
@@ -283,7 +280,6 @@ export interface OverviewContent {
   process: ProcessContent;
   services: ServicesContent;
   stack: StackContent;
-  trust: TrustContent;
   contact: ContactContent;
 }
 

@@ -1,7 +1,7 @@
 /*
  * Overview page (Figma 02 Overview: desktop 14:2, mobile 15:193).
  * Every string comes from src/content/overview.ts. Section ids are the header anchors:
- * #work, #process, #services, #stack, #trust, #contact.
+ * #work, #process, #services, #stack, #contact.
  */
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
@@ -59,7 +59,7 @@ function linkAttrs(target: Target) {
 
 export function OverviewPage() {
   useDocumentTitle()
-  const { hero, work, process, services, stack, trust, contact } = overview
+  const { hero, work, process, services, stack, contact } = overview
   const promoOn = services.promo.remaining > 0
 
   return (
@@ -152,7 +152,18 @@ export function OverviewPage() {
             </li>
           ))}
         </ul>
-        <p className={cx('t-caption-13', 'c-muted', styles.privateNote)}>{work.privateNote}</p>
+        <div className={styles.other}>
+          <h3 className={cx('t-label-12', 'c-accent', styles.otherTitle)}>{work.otherExperience.title}</h3>
+          <ul className={styles.otherList}>
+            {work.otherExperience.items.map((item) => (
+              <li key={item.title} className={styles.otherItem}>
+                <Tag className={styles.otherTag}>{item.label}</Tag>
+                <p className={cx('t-body-16-strong', styles.otherName)}>{item.title}</p>
+                <p className={cx('t-body-16', 'c-muted')}>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
         <CtaBar
           className={styles.workCta}
           text={work.cta.text}
@@ -211,20 +222,6 @@ export function OverviewPage() {
         </ul>
       </Section>
 
-      {/* Trust (14:843 / 16:441) */}
-      <Section id="trust">
-        <SectionHeading titleId="trust-title" {...trust.header} />
-        <ul className={cx(styles.body, styles.three, styles.trustMetrics)}>
-          {trust.metrics.map((m) => (
-            <MetricItem key={m.label} metric={m} />
-          ))}
-        </ul>
-        <ul className={cx(styles.trustList, styles.three)}>
-          {trust.cards.map((c) => (
-            <InfoCard key={c.title} title={c.title} body={c.body} />
-          ))}
-        </ul>
-      </Section>
 
       {/* Contact (14:883 / 16:480) */}
       <Section id="contact" labelledBy="contact-title">

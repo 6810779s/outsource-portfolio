@@ -132,7 +132,26 @@ export const overview: OverviewContent = {
         mobileOrder: 6,
       },
     ],
-    privateNote: '이 외에 고객사 요청으로 비공개인 프로젝트 2건이 있습니다 (거래소 웹, 대기업 관제 시스템)',
+    otherExperience: {
+      title: '그 밖의 경험',
+      items: [
+        {
+          label: '회사',
+          title: '공공기관 민원관리(VOC) 시스템',
+          body: 'SI 기업의 10명 이상 개발팀에서 풀스택 개발자로 참여했습니다.',
+        },
+        {
+          label: '회사',
+          title: "온라인 검사 '이어하기' 개선",
+          body: '검사 중 새로고침, 재접속해도 이어서 진행하는 기능을 동료와 함께 구현했고, 이후 개선 작업에 참여했습니다.',
+        },
+        {
+          label: '비공개',
+          title: '거래소 웹, 대기업 관제 시스템',
+          body: '고객사 요청으로 화면과 이름을 공개하지 않는 프로젝트 2건입니다.',
+        },
+      ],
+    },
     cta: {
       text: '비슷한 사이트가 필요하신가요? 사례를 보고 편하게 물어보세요',
       button: { label: '프로젝트 상담하기', target: { type: 'section', id: 'contact' }, variant: 'primary', arrow: true },
@@ -281,51 +300,6 @@ export const overview: OverviewContent = {
         name: 'Ops',
         nameKo: '배포, 운영',
         items: ['AWS (S3)', 'PM2, Nginx 배포', 'GitHub Actions', 'Vercel', 'Docker'],
-      },
-    ],
-  },
-
-  trust: {
-    header: {
-      eyebrow: 'Track Record',
-      title: '확인할 수 있는 기록',
-      description: '회사와 외주에서 해 온 일을 숫자와 링크로 정리했습니다.',
-    },
-    metrics: [
-      {
-        kind: 'number',
-        value: '1',
-        unit: '인 전담',
-        label: '기획 협의부터 화면, 서버, 관리자 페이지까지',
-        note: '기업 홈페이지 v1, v2',
-        noteTarget: { type: 'case', slug: 'company-homepage-recruit' },
-      },
-      {
-        kind: 'text',
-        value: '운영 중',
-        label: '지금도 라이브로 운영되는 사이트',
-        note: 'biblesforkorea.org',
-        noteTarget: { type: 'external', url: 'https://www.biblesforkorea.org' },
-      },
-      {
-        kind: 'text',
-        value: '한/영/라오스어',
-        label: '다국어 사이트와 업무용 웹앱 경험',
-        note: '기업 홈페이지(한/영), 국방 전시(한/영), 커피 ERP(한/라오스어)',
-      },
-    ],
-    cards: [
-      {
-        title: '공공기관 민원관리(VOC) 시스템',
-        body: 'SI 기업의 10명 이상 개발팀에서 풀스택 개발자로 참여했습니다.',
-      },
-      {
-        title: "온라인 검사 '이어하기' 개선",
-        body: '검사 중 새로고침, 재접속해도 이어서 진행하는 기능을 동료와 함께 구현했고, 이후 개선 작업에 참여했습니다.',
-      },
-      {
-        title: '기업 홈페이지 1인 구축, 개편',
-        body: '기획 협의부터 프론트, 백엔드, 관리자까지 첫 버전(v1)을 혼자 만들었고, v2 전면 개편까지 혼자 맡아 운영 중입니다.',
       },
     ],
   },

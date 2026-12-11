@@ -61,7 +61,7 @@ for (const width of widths) {
     if (report.overflow) problems.push(`[${p.name}@${width}] horizontal overflow`)
 
     if (p.name === 'overview') {
-      for (const id of ['work', 'process', 'services', 'stack', 'trust', 'contact']) {
+      for (const id of ['work', 'process', 'services', 'stack', 'contact']) {
         if (!(await page.$(`#${id}`))) problems.push(`[overview@${width}] missing #${id}`)
       }
     }
