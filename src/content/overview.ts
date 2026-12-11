@@ -317,7 +317,7 @@ export const overview: OverviewContent = {
     cards: [
       {
         title: '공공기관 민원관리(VOC) 시스템',
-        body: 'SI 기업의 10명 이상 개발팀에서 프론트엔드 개발자로 참여했습니다.',
+        body: 'SI 기업의 10명 이상 개발팀에서 풀스택 개발자로 참여했습니다.',
       },
       {
         title: "온라인 검사 '이어하기' 개선",

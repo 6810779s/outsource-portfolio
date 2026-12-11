@@ -31,7 +31,7 @@ export function ComponentsPage() {
         <StackCard title="Front" subtitle="화면" items={['React', 'Next.js', 'TypeScript']} />
         <MetricTile textValue="운영 중" label="지금도 라이브로 운영되는 사이트" note="biblesforkorea.org" noteHref="https://www.biblesforkorea.org" />
         <MetricTile value="1" unit="인 전담" label="기획 협의부터 화면, 서버, 관리자 페이지까지" note="기업 홈페이지 v1, v2" />
-        <InfoCard title="공공기관 민원관리(VOC) 시스템" body="SI 기업의 10명 이상 개발팀에서 프론트엔드 개발자로 참여했습니다." />
+        <InfoCard title="공공기관 민원관리(VOC) 시스템" body="SI 기업의 10명 이상 개발팀에서 풀스택 개발자로 참여했습니다." />
       </ul>
       <div style={{ ...grid, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
         <KeyScreen caption="휴대폰 화면 — 홈과 조건 검색을 휴대폰 크기에 맞춰 다시 배치">
