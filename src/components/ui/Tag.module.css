@@ -12,7 +12,8 @@
 
 .default {
   background: var(--color-placeholder);
-  color: var(--color-text-muted);
+  /* Figma #71717A is 4.40:1 on #F4F4F5. One step darker, same hue: 4.53:1 (docs/decisions.md). */
+  color: #6f6f78;
 }
 
 .accent {

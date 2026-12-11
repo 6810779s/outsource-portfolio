@@ -180,9 +180,9 @@
   color: var(--color-on-dark);
 }
 
-/* Figma paints 응답 시간 muted (#71717A, 3.6:1 on #18181B). Lifted to just pass 4.5:1 (docs/decisions.md). */
+/* Figma paints 응답 시간 #71717A (3.67:1 on #18181B). Lifted to #808089 = 4.53:1 (docs/decisions.md). */
 .contactMuted {
-  color: #80808a;
+  color: #808089;
 }
 
 .contactLink {

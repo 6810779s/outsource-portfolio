@@ -38,10 +38,8 @@
 - 건너뛰기 링크 `본문으로 건너뛰기`, 404 페이지 문구 `페이지를 찾을 수 없습니다` / `처음으로`.
 - hover, focus 상태(스펙 5절 제안값): Primary hover #1D4ED8, 카드 hover translateY(-2px), focus-visible 2px accent 외곽선. `prefers-reduced-motion`이면 이동 효과와 smooth scroll을 끕니다.
 
-## 확인이 필요한 접근성 이슈 (Figma 색 그대로 둠)
-- Tag Default: 글자 #71717A, 배경 #F4F4F5, 대비 약 4.4:1(13px 기준 4.5 미달).
-- Contact `응답 시간` 값: #71717A, 배경 #18181B, 대비 약 3.6:1.
-- Lighthouse 접근성 점수에 걸릴 수 있습니다. 글자색을 #6B6B73 정도로 아주 조금 어둡게 할지 리드 판단이 필요합니다.
+## 접근성 대비 (Engineer B가 처리, 아래 "대비 보정" 참고)
+- Tag Default와 Contact `응답 시간` 값이 Figma 색으로는 4.5:1에 못 미쳐 글자색만 바꿨습니다.
 
 # 섹션 구현 결정 (Engineer B)
 
@@ -65,3 +63,13 @@
 - `<Img>`는 `<picture>`(`display: contents`) + WebP `srcset`/`sizes`를 내고, 원본 JPG/PNG는 fallback으로 남깁니다. 모든 이미지에 width/height, Hero와 케이스 Cover만 eager + `fetchpriority="high"`, 나머지는 lazy.
 - 원본 크기 합계 4,521KB → WebP 1,359KB(-70%). 폰 PNG는 502KB → 29KB, 701KB → 45KB 등. Overview 첫 화면 이미지 전송량은 모바일(375, DPR 3) 약 270KB, 데스크톱(1440, DPR 1) 약 150KB. LCP 요소는 모바일 `case01-cover-mobile.webp`, 데스크톱 `case01-cover-desktop-800.webp`, CLS 0.00(Playwright 측정).
 - 모바일에서 숨는 Hero/Cover 브라우저 프레임은 eager라서 내려받긴 하므로, `sizes`에 `(max-width: 767px) 1px`를 넣어 가장 작은 800w만 받게 했습니다.
+
+## 대비 보정 (Figma와 다름)
+WCAG AA 4.5:1을 겨우 넘기는 만큼만, 색상(hue)은 그대로 두고 밝기만 바꿨습니다. 다른 색은 바꾸지 않았습니다.
+
+| 위치 | 배경 | Figma 글자색 | 대비 | 사이트 글자색 | 대비 |
+|---|---|---|---|---|---|
+| Tag Default (`Tag.module.css`) | #F4F4F5 | #71717A | 4.40:1 | **#6F6F78** | 4.53:1 |
+| Contact `응답 시간` 값 (`OverviewPage.module.css`) | #18181B | #71717A | 3.67:1 | **#808089** | 4.53:1 |
+
+`--color-text-muted`(#71717A) 토큰 자체는 그대로입니다(흰 배경 4.83:1, 페이지 배경 4.63:1로 통과).
